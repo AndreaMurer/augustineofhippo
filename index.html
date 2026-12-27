@@ -117,7 +117,7 @@ header~main .hero .su .ci h1{font-size:clamp(27px,2.85vw,52px)}
 .fila{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:14px;padding:0 var(--p);margin:4px 0 clamp(12px,1.2vw,20px)}
 .fila a{display:block;position:relative;aspect-ratio:1600/1004;overflow:hidden}
 .fila a.bianco{pointer-events:none}
-#lavori .fila img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain;transition:opacity .45s}
+#lavori .fila img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain;transition:opacity 1.2s ease-in-out}
 #lavori .fila img.fu{opacity:0}
 .fila a:focus-visible{outline:2px solid;outline-offset:3px}
 /* apertura: riempie esattamente lo schermo, Who comincia sotto */
@@ -336,7 +336,7 @@ document.addEventListener('click',e=>{const v=e.target.closest('video[controls]'
 document.addEventListener('click',e=>{const m=e.target.closest('.pj>summary');if(!m)return;const t=m.parentNode,a=[...t.querySelectorAll('details[open]')];a.forEach(x=>x.open=false);if(t.open&&a.length)e.preventDefault()});
 // Fila sotto Projects: progetti a caso, diversi a ogni ritorno. Ogni riquadro va per conto suo, con tempi casuali:
 // qualche foto dello stesso progetto, uno stacco bianco, poi un altro progetto. Passandoci sopra si ferma.
-const RESTA=[950,1700],STACCO=600,SCATTI=5; // millisecondi per foto (da, a), durata del bianco, minimo di foto per progetto
+const RESTA=[2200,3600],STACCO=900,SCATTI=5; // millisecondi per foto (da, a), durata del bianco, minimo di foto per progetto
 let coda=[],vista=false,quanti=0;
 // in img/fila ci sono le stesse foto portate al formato di tutte le altre (700x439)
 const mini=n=>`img/${/^(wonder-ville|veramonte|nuova-trattoria-gasometro)-/.test(n)?'fila':'mini'}/${n}.jpg`,mischia=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),fra=(a,b)=>a+Math.random()*(b-a);
@@ -344,14 +344,14 @@ const mini=n=>`img/${/^(wonder-ville|veramonte|nuova-trattoria-gasometro)-/.test
 const LARGO=155,tanti=()=>{const F=$('#fila'),c=getComputedStyle(F),g=parseFloat(c.columnGap)||12,w=F.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);return Math.max(2,Math.floor((w+g)/(LARGO+g)))};
 const pesca=g=>{const su=[...$$('#fila a')].map(a=>a.dataset.p),ok=p=>!su.includes(p[0])&&(!g||VOCI.some(v=>v[3]===p&&v[0]===g));
  let n=coda.findIndex(ok);if(n<0){coda.push(...mischia(P.filter(p=>!coda.includes(p))));n=coda.findIndex(ok)}return coda.splice(n,1)[0]};
-const carica=(a,p,n)=>{const m=new Image();m.src=mini(a.f[n]);m.alt='';m.className='fu';return m.decode().then(()=>{if(!a.isConnected)return;const v=a.querySelectorAll('img');a.append(m);m.offsetWidth;m.className='';setTimeout(()=>v.forEach(x=>x.remove()),500)})};
+const carica=(a,p,n)=>{const m=new Image();m.src=mini(a.f[n]);m.alt='';m.className='fu';return m.decode().then(()=>{if(!a.isConnected)return;const v=a.querySelectorAll('img');a.append(m);m.offsetWidth;m.className='';setTimeout(()=>v.forEach(x=>x.remove()),1250)})};
 const veste=(a,p)=>{a.dataset.p=p[0];a.dataset.n=0;a.f=[p[4][0],...mischia(p[4].slice(1))].slice(0,Math.floor(fra(Math.min(SCATTI,p[4].length),p[4].length+1)));a.href='#'+p[0];a.setAttribute('aria-label',p[1].replace(/<[^>]*>/g,' '))};
 const fila=()=>{const F=$('#fila');if(!F.clientWidth){quanti=0;return}quanti=tanti();F.style.setProperty('--n',quanti);F.innerHTML='';const primi=mischia(['i','p','t']).slice(0,quanti).map(g=>pesca(g));while(primi.length<quanti){const p=pesca();if(!primi.includes(p))primi.push(p)}
  mischia(primi).forEach(p=>{const a=document.createElement('a');veste(a,p);a.innerHTML=`<img src="${mini(p[4][0])}" width="700" height="439" alt="" loading="lazy">`;a.t=performance.now()+fra(300,RESTA[1]);F.append(a)})};
 const cambia=a=>{const p=P.find(p=>p[0]===a.dataset.p),n=+a.dataset.n+1,dopo=()=>{a.t=performance.now()+fra(...RESTA);const k=a.f[+a.dataset.n+1];if(k)new Image().src=mini(k)};a.t=1/0;
  if(n<a.f.length){a.dataset.n=n;carica(a,p,n).then(dopo,dopo);return}
  a.classList.add('bianco');a.querySelectorAll('img').forEach(x=>x.className='fu');
- setTimeout(()=>{if(!a.isConnected)return;const q=pesca();veste(a,q);a.innerHTML='';const via=()=>{a.classList.remove('bianco');dopo()};carica(a,q,0).then(via,via)},450+STACCO)};
+ setTimeout(()=>{if(!a.isConnected)return;const q=pesca();veste(a,q);a.innerHTML='';const via=()=>{a.classList.remove('bianco');dopo()};carica(a,q,0).then(via,via)},1200+STACCO)};
 const occhio=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(vista&&!v||v&&quanti!==tanti())fila();vista=v});
 const avviaFila=()=>{fila();occhio.disconnect();vista=false;occhio.observe($('#fila'))};
 const fermo=matchMedia('(prefers-reduced-motion:reduce)');
