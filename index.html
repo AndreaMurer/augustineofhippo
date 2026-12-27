@@ -348,9 +348,11 @@ const LARGO=155,tanti=()=>{const F=$('#fila'),c=getComputedStyle(F),g=parseFloat
 const pesca=g=>{const su=[...$$('#fila a')].map(a=>a.dataset.p),ok=p=>!su.includes(p[0])&&(!g||VOCI.some(v=>v[3]===p&&v[0]===g));
  let n=coda.findIndex(ok);if(n<0){coda.push(...mischia(P.filter(p=>!coda.includes(p))));n=coda.findIndex(ok)}return coda.splice(n,1)[0]};
 const carica=(a,p,n)=>{const m=new Image();m.src=mini(a.f[n]);m.alt='';m.className='fu';return m.decode().then(()=>{if(!a.isConnected)return;const v=a.querySelectorAll('img');a.append(m);m.offsetWidth;m.className='';setTimeout(()=>v.forEach(x=>x.remove()),SFUMA()+50)})};
-const veste=(a,p)=>{a.dataset.p=p[0];a.dataset.n=0;a.f=[p[4][0],...mischia(p[4].slice(1))].slice(0,pochi()?3:Math.floor(fra(Math.min(SCATTI,p[4].length),p[4].length+1)));a.href='#'+p[0];a.setAttribute('aria-label',p[1].replace(/<[^>]*>/g,' '))};
+// ogni progetto ha il suo mazzo di foto: quando ritorna mostra prima quelle non ancora viste
+const mazzi={},nuove=(p,n)=>{const m=mazzi[p[0]]||(mazzi[p[0]]=mischia(p[4])),f=[];n=Math.min(n,p[4].length);while(f.length<n){if(!m.length)m.push(...mischia(p[4].filter(x=>!f.includes(x))));f.push(m.shift())}return f};
+const veste=(a,p)=>{a.dataset.p=p[0];a.dataset.n=0;a.f=nuove(p,pochi()?Math.floor(fra(3,5)):Math.floor(fra(Math.min(SCATTI,p[4].length),p[4].length+1)));a.href='#'+p[0];a.setAttribute('aria-label',p[1].replace(/<[^>]*>/g,' '))};
 const fila=()=>{const F=$('#fila');if(!F.clientWidth){quanti=0;return}quanti=tanti();F.style.setProperty('--n',quanti);F.style.setProperty('--sf',SFUMA()+'ms');F.innerHTML='';const primi=mischia(['i','p','t']).slice(0,quanti).map(g=>pesca(g));while(primi.length<quanti){const p=pesca();if(!primi.includes(p))primi.push(p)}
- mischia(primi).forEach(p=>{const a=document.createElement('a');veste(a,p);a.innerHTML=`<img src="${mini(p[4][0])}" width="700" height="439" alt="" loading="lazy">`;a.t=performance.now()+fra(300,RESTA()[1]);F.append(a)})};
+ mischia(primi).forEach(p=>{const a=document.createElement('a');veste(a,p);a.innerHTML=`<img src="${mini(a.f[0])}" width="700" height="439" alt="" loading="lazy">`;a.t=performance.now()+fra(300,RESTA()[1]);F.append(a)})};
 const cambia=a=>{const p=P.find(p=>p[0]===a.dataset.p),n=+a.dataset.n+1,dopo=()=>{a.t=performance.now()+fra(...RESTA());const k=a.f[+a.dataset.n+1];if(k)new Image().src=mini(k)};a.t=1/0;
  if(n<a.f.length){a.dataset.n=n;carica(a,p,n).then(dopo,dopo);return}
  a.classList.add('bianco');a.querySelectorAll('img').forEach(x=>x.className='fu');
