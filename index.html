@@ -214,6 +214,7 @@ a.mk,dialog .t a.mk,.cy p a.mk{color:inherit;margin:0;text-decoration:underline;
 .cvb button:focus-visible{outline:2px solid #000;outline-offset:3px}
 @media(max-width:760px){dialog .g{gap:14px}dialog .g img:nth-child(n){grid-column:1/-1}dialog .g img:nth-child(5n+2){grid-column:1/7}dialog .g img:nth-child(5n+3){grid-column:7/13;align-self:end;margin-top:34px}dialog .g img:nth-child(5n+4){grid-column:3/13}dialog .g img:nth-child(5n){grid-column:1/11}dialog .g img:nth-child(5n+2):last-child{grid-column:3/13}}
 .gb [data-c][aria-pressed=true]{background:#000;color:#fff}.gb [data-c]::before{display:none!important}
+/* Ridisegno */.ru,.rq{margin:0 0 var(--g)}.ru img,.rq img{display:block;width:100%;height:auto}.rq{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);align-items:start}.rq.m{padding:clamp(24px,4vw,72px) var(--p)}.rq.d{align-items:center;padding-right:var(--p)}@media(max-width:760px){.rq{grid-template-columns:1fr}.rq.d{padding:0}}
 /* Veramonte */
 .vw{padding-top:clamp(40px,5.5vw,100px)}.fm.fl video{background:#fff}
 .vp{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2vw,36px) var(--g);align-items:center;margin:clamp(20px,3vw,60px) 0 clamp(60px,7vw,130px)}
@@ -261,7 +262,7 @@ a.mk,dialog .t a.mk,.cy p a.mk{color:inherit;margin:0;text-decoration:underline;
 ['casetta-pop-up','Casetta Pop-Up','Ferrero','Uno stand per aeroporti e stazioni: 4 persone lo montano in 12 ore.',["casetta-pop-up-1", "casetta-pop-up-2", "casetta-pop-up-3", "casetta-pop-up-4", "casetta-pop-up-5", "casetta-pop-up-6"]],
 ['villaggio-di-natale','Villaggio di Natale','Outdoor','Circa 2.000 mq di struttura temporanea, tutta in legno.',["villaggio-di-natale-1", "villaggio-di-natale-2", "villaggio-di-natale-3", "villaggio-di-natale-4", "villaggio-di-natale-5", "villaggio-di-natale-6", "villaggio-di-natale-7"]],
 ['wonder-ville','Wonder Ville','Outdoor','Un villaggio che viaggia ripiegato dentro i container.',['wonder-ville-1','wonder-ville-12','wonder-ville-2','wonder-ville-3','wonder-ville-4','wonder-ville-6','wonder-ville-7','wonder-ville-8','wonder-ville-9','wonder-ville-10','wonder-ville-11']],
-["ridisegno", "Ridisegno", "Ridisegno", "Un’agenzia di servizi che presenta gli immobili in modo professionale e coinvolgente.", ["ridisegno-1", "ridisegno-5", "ridisegno-2", "ridisegno-6", "ridisegno-7", "ridisegno-3", "ridisegno-8", "ridisegno-9", "ridisegno-10", "ridisegno-4"]],
+["ridisegno", "Ridisegno", "Ridisegno", "Un’agenzia di servizi che presenta gli immobili in modo professionale e coinvolgente.", ["ridisegno-1", "ridisegno-11", "ridisegno-12", "ridisegno-17", "ridisegno-14", "ridisegno-13", "ridisegno-2", "ridisegno-18", "ridisegno-15", "ridisegno-19", "ridisegno-3", "ridisegno-16", "ridisegno-4"]],
 ["ape-street-food", "APE Street Food", "Ferrero", "Un’Ape Piaggio 400 allestita per preparare crêpes con la Nutella.", ["ape-street-food-1", "ape-street-food-2", "ape-street-food-3", "ape-street-food-4"]],
 ["dropout", "Dropout", "Fresco Cycles", "Forcellini sostituibili, pensati per gli artigiani telaisti.", ["dropout-1", "dropout-2", "dropout-3", "dropout-4", "dropout-5", "dropout-6"]],
 ["redemption", "Redemption", "Fresco Cycles", "Il primo telaio in acciaio di Fresco Cycles.", ["redemption-1", "redemption-2", "redemption-3", "redemption-4", "redemption-5"]],
@@ -304,7 +305,10 @@ const VOCI=EL.map(x=>[x[0],...x.slice(1,3),P.find(p=>p[0]===(x[3]||sg(x[2])))]).
 const foto=g=>{const v=VOCI.filter(x=>x[0]===g),no=v.filter(x=>!x[3]);return `<div class="mi">${v.filter(x=>x[3]).map(([,c,n,z])=>`<a href="#${z[0]}"><img src="${mini(z[4][0])}" ${mini(z[4][0]).includes('fila')?'':`srcset="img/mini/${z[4][0]}.jpg 700w,img/${z[4][0]}.jpg 1600w"`} sizes="(max-width:760px) 90vw,45vw" width="700" height="439" alt="" loading="lazy"><u>${c}</u> <span>${n}</span></a>`).join('')}</div>${no.length?`<ul>${no.map(([,c,n])=>`<li>${c} <span>${n}</span></li>`).join('')}</ul>`:''}`};
 const nomi=()=>`<ul class="az">${VOCI.map(([,c,n,z])=>`<li>${z?`<a href="#${z[0]}"><u>${c}</u> <span>${n}</span></a>`:`${c} <span>${n}</span>`}</li>`).join('')}</ul>`;
 // Case study: si parte dalla spiegazione, divisa in righe affiancate alle foto; poi il filmato e le foto rimaste
-const SPECIALI={cascina:casc,veramonte:vera,'nuova-trattoria-gasometro':gaso}; // progetti con una pagina disegnata apposta
+// Ridisegno: i render come tavole, una grande e poi coppie della stessa misura
+const ridi=(p,im,ti='')=>{const t=TESTI.ridisegno,g=n=>im('ridisegno-'+n),U=n=>`<div class="ru">${g(n)}</div>`,C=(a,b,k='')=>`<div class="rq ${k}">${g(a)}${g(b)}</div>`;
+ return `<div class="t">${ti}${t[L].a}<p>${t.link.map(([a,u])=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`).join(' ')}</p></div>${ti?U(1):''}${U(11)}${C(12,13)}${U(14)}${C(2,3,'m')}${U(17)}${C(15,16)}${U(19)}${C(18,4,'d')}`};
+const SPECIALI={ridisegno:ridi,cascina:casc,veramonte:vera,'nuova-trattoria-gasometro':gaso}; // progetti con una pagina disegnata apposta
 const FOTOR={a:1,b:2,c:2,d:1};
 const SOLOAC=(p,n)=>!!PELLEF[p[0]]&&PELLEF[p[0]].test(n);
 const caso=(p,k)=>{const t=TESTI[p[0]],x=t[L],im=n=>i(n,'',p[1]).replace('<img','<img loading="lazy"');let par=(x.a+(x.b||'')).match(/<(p|ul|h\d)[^>]*>[\s\S]*?<\/\1>/g)||[x.a];
