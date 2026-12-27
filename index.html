@@ -242,11 +242,11 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(q(
 document.addEventListener('click',e=>{const m=e.target.closest('.pj>summary');if(!m)return;const t=m.parentNode,a=[...t.querySelectorAll('details[open]')];a.forEach(x=>x.open=false);if(t.open&&a.length)e.preventDefault()});
 // Fila sotto Projects: progetti a caso, diversi a ogni ritorno. Ogni riquadro va per conto suo, con tempi casuali:
 // qualche foto dello stesso progetto, uno stacco bianco, poi un altro progetto. Passandoci sopra si ferma.
-const RESTA=[3500,6500],STACCO=700,SCATTI=3; // millisecondi per foto (da, a), durata del bianco, foto per progetto
+const RESTA=[2600,4600],STACCO=700,SCATTI=6; // millisecondi per foto (da, a), durata del bianco, massimo di foto per progetto
 let coda=[],vista=false,quanti=0;
 const mini=n=>`img/mini/${n}.jpg`,mischia=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),fra=(a,b)=>a+Math.random()*(b-a);
 // una riga sola: i riquadri sono sempre larghi circa LARGO pixel, cambia quanti ce ne stanno
-const LARGO=170,tanti=()=>{const F=$('#fila'),c=getComputedStyle(F),g=parseFloat(c.columnGap)||12,w=F.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);return Math.max(2,Math.floor((w+g)/(LARGO+g)))};
+const LARGO=155,tanti=()=>{const F=$('#fila'),c=getComputedStyle(F),g=parseFloat(c.columnGap)||12,w=F.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);return Math.max(2,Math.floor((w+g)/(LARGO+g)))};
 const pesca=g=>{const su=[...$$('#fila a')].map(a=>a.dataset.p),ok=p=>!su.includes(p[0])&&(!g||VOCI.some(v=>v[3]===p&&v[0]===g));
  let n=coda.findIndex(ok);if(n<0){coda.push(...mischia(P.filter(p=>!coda.includes(p))));n=coda.findIndex(ok)}return coda.splice(n,1)[0]};
 const carica=(a,p,n)=>{const m=new Image();m.src=mini(p[4][n]);m.alt='';m.className='fu';return m.decode().then(()=>{if(!a.isConnected)return;const v=a.querySelectorAll('img');a.append(m);m.offsetWidth;m.className='';setTimeout(()=>v.forEach(x=>x.remove()),500)})};
