@@ -178,6 +178,8 @@ const rotta=()=>{const h=location.hash,p=P.find(p=>'#'+p[0]===h),pv=h==='#privac
 const chiudi=()=>{const da=history.state&&history.state.da;if(da!=null)history.back();else{history.pushState({da:null},'',location.pathname+location.search);rotta()}};
 d.addEventListener('cancel',e=>{e.preventDefault();chiudi()});addEventListener('hashchange',rotta);
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(q('#lg')){L=L==='it'?'en':'it';try{localStorage.setItem('aoh-lang',L)}catch{}const z=scrollY;pagina();scrollTo({top:z,behavior:'instant'})}else if(q('[data-x]'))chiudi();else if(b=q('a[href^="#"]')){const m=$(b.hash);if(m){e.preventDefault();const k=m.closest('details');if(k)k.open=true;m.scrollIntoView({behavior:'smooth'})}}});
+// "Vedi tutti i progetti" mostra sempre l'indice con i capitoli chiusi; se l'indice e' gia' pulito, lo richiude
+document.addEventListener('click',e=>{const m=e.target.closest('#tutti-p>summary');if(!m)return;const t=m.parentNode,a=[...t.querySelectorAll('details[open]')];a.forEach(x=>x.open=false);if(t.open&&a.length)e.preventDefault()});
 // Modulo: prepara la mail nel programma di posta di chi scrive (il sito non ha un server che spedisca)
 $('#mod').addEventListener('submit',async e=>{e.preventDefault();const F=e.target,v=new FormData(F),g=k=>(v.get(k)||'').trim();
  if(POSTA){const b=F.querySelector('button'),o=$('#esito');if(b.disabled)return;b.disabled=true;o.textContent=ESITO[L].at;try{const q=await fetch(POSTA,{method:'POST',body:JSON.stringify({nome:g('nome'),email:g('email'),telefono:g('tel'),messaggio:g('msg'),sito:g('botcheck')})});if(!(await q.json()).ok)throw 0;F.reset();o.textContent=ESITO[L].ok}catch{o.textContent=ESITO[L].no}b.disabled=false;return}
