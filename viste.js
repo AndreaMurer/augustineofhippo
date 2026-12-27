@@ -17,11 +17,3 @@ const visteAvvia=R=>R.querySelectorAll('[data-v]').forEach(s=>{const I=[...s.que
  B.forEach((b,j)=>b.addEventListener('click',()=>{tocco=true;va(j)}));s.querySelector('.cvs').addEventListener('click',()=>{tocco=true;va(k+1)});
  new IntersectionObserver(e=>vista=e[e.length-1].isIntersecting,{threshold:.4}).observe(s.querySelector('.cvs'));if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const t=setInterval(()=>{if(!s.isConnected||tocco){clearInterval(t);return}if(vista&&!document.hidden)va(k+1)},I.length>3?1900:2500)});
-// Audio dei filmati che girano muti: parte solo se lo chiede chi guarda
-document.addEventListener('click',e=>{const b=e.target.closest('.suo');if(!b)return;const a=b.parentNode.querySelector('audio');if(a){a.paused?a.play().catch(()=>{}):a.pause();b.setAttribute('aria-pressed',!a.paused);return}const v=b.parentNode.querySelector('video');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}b.setAttribute('aria-pressed',!v.muted)});
-const SUONI={'stick-it':'stick-it','jelly-fish':'mare',shrimp:'mare'};
-const suono=id=>SUONI[id]?`<audio loop preload="none" src="video/audio/${SUONI[id]}.m4a"></audio><button type="button" class="suo" aria-pressed="false">Audio</button>`:'';
-document.addEventListener('close',e=>e.target.querySelectorAll&&e.target.querySelectorAll('audio').forEach(a=>a.pause()),true);
-// Brani famosi dei filmati originali: solo il collegamento al video ufficiale, niente registrazioni sul sito
-const BRANI={'stick-it':['Il filmato originale girava su “You Spin Me Round” dei Dead or Alive.','The original clip ran to “You Spin Me Round” by Dead or Alive.','https://www.youtube.com/watch?v=PGNiXGX2nLU']};
-const brano=id=>{const b=BRANI[id];return b?`<p class="bra">${b[L==='it'?0:1]} <a href="${b[2]}" target="_blank" rel="noopener">${L==='it'?'Ascoltala su YouTube':'Listen on YouTube'}</a></p>`:''};
