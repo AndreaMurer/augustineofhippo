@@ -13,9 +13,12 @@ shepherd:[[6,'Chiuso','Closed'],[4,'Aperto','Open']],
 const inVista=(p,n)=>(VISTE[p[0]]||[]).some(v=>n===p[0]+'-'+v[0]);
 const viste=p=>{const v=VISTE[p[0]];return v?`<section class="cvv" data-v><div class="cvs">${v.map((x,k)=>`<img class="nz${k?'':' on'}" src="img/${p[0]}-${x[0]}.jpg" width="1600" height="1004" alt="${p[1]}, ${x[L==='it'?1:2]}"${k?' loading="lazy"':''}>`).join('')}</div><div class="cvb">${v.map((x,k)=>`<button type="button" aria-pressed="${!k}">${x[L==='it'?1:2]}</button>`).join('')}</div></section>`:''};
 const visteAvvia=R=>R.querySelectorAll('[data-v]').forEach(s=>{const I=[...s.querySelectorAll('img')],B=[...s.querySelectorAll('button')];let k=0,tocco=false,vista=false;
- const va=n=>{k=(n+I.length)%I.length;I.forEach((m,j)=>m.classList.toggle('on',j===k));B.forEach((b,j)=>b.setAttribute('aria-pressed',j===k))};
+ const va=n=>{const c=k;k=(n+I.length)%I.length;if(c===k)return;I.forEach((m,j)=>{m.classList.toggle('on',j===k);m.classList.toggle('era',j===c)});B.forEach((b,j)=>b.setAttribute('aria-pressed',j===k))};
  B.forEach((b,j)=>b.addEventListener('click',()=>{tocco=true;va(j)}));s.querySelector('.cvs').addEventListener('click',()=>{tocco=true;va(k+1)});
  new IntersectionObserver(e=>vista=e[e.length-1].isIntersecting,{threshold:.4}).observe(s.querySelector('.cvs'));if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const t=setInterval(()=>{if(!s.isConnected||tocco){clearInterval(t);return}if(vista&&!document.hidden)va(k+1)},I.length>3?1900:2500)});
 // Audio dei filmati che girano muti: parte solo se lo chiede chi guarda
-document.addEventListener('click',e=>{const b=e.target.closest('.suo');if(!b)return;const v=b.parentNode.querySelector('video');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}b.setAttribute('aria-pressed',!v.muted)});
+document.addEventListener('click',e=>{const b=e.target.closest('.suo');if(!b)return;const a=b.parentNode.querySelector('audio');if(a){a.paused?a.play().catch(()=>{}):a.pause();b.setAttribute('aria-pressed',!a.paused);return}const v=b.parentNode.querySelector('video');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}b.setAttribute('aria-pressed',!v.muted)});
+const SUONI={'stick-it':'stick-it','jelly-fish':'mare',shrimp:'mare'};
+const suono=id=>SUONI[id]?`<audio loop preload="none" src="video/audio/${SUONI[id]}.m4a"></audio><button type="button" class="suo" aria-pressed="false">Audio</button>`:'';
+document.addEventListener('close',e=>e.target.querySelectorAll&&e.target.querySelectorAll('audio').forEach(a=>a.pause()),true);
