@@ -290,7 +290,7 @@ const T={it:{f1:'Nome',f3:'Telefono',f4:'Messaggio',f5:'Invia',og:'Messaggio da 
 let L='it';try{if(localStorage.getItem('aoh-lang')==='en')L='en'}catch{}
 const br=p=>L==='en'?EN[p[0]]:p[3],sg=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),d=$('#d');
 const VOCI=EL.map(x=>[x[0],...x.slice(1,3),P.find(p=>p[0]===(x[3]||sg(x[2])))]).sort((a,b)=>a[1].localeCompare(b[1],'it')||a[2].localeCompare(b[2],'it'));
-const foto=g=>{const v=VOCI.filter(x=>x[0]===g),no=v.filter(x=>!x[3]);return `<div class="mi">${v.filter(x=>x[3]).map(([,c,n,z])=>`<a href="#${z[0]}"><img src="img/mini/${z[4][0]}.jpg" srcset="img/mini/${z[4][0]}.jpg 700w,img/${z[4][0]}.jpg 1600w" sizes="(max-width:760px) 90vw,45vw" width="700" height="439" alt="" loading="lazy"><u>${c}</u> <span>${n}</span></a>`).join('')}</div>${no.length?`<ul>${no.map(([,c,n])=>`<li>${c} <span>${n}</span></li>`).join('')}</ul>`:''}`};
+const foto=g=>{const v=VOCI.filter(x=>x[0]===g),no=v.filter(x=>!x[3]);return `<div class="mi">${v.filter(x=>x[3]).map(([,c,n,z])=>`<a href="#${z[0]}"><img src="${mini(z[4][0])}" ${mini(z[4][0]).includes('fila')?'':`srcset="img/mini/${z[4][0]}.jpg 700w,img/${z[4][0]}.jpg 1600w"`} sizes="(max-width:760px) 90vw,45vw" width="700" height="439" alt="" loading="lazy"><u>${c}</u> <span>${n}</span></a>`).join('')}</div>${no.length?`<ul>${no.map(([,c,n])=>`<li>${c} <span>${n}</span></li>`).join('')}</ul>`:''}`};
 const nomi=()=>`<ul class="az">${VOCI.map(([,c,n,z])=>`<li>${z?`<a href="#${z[0]}"><u>${c}</u> <span>${n}</span></a>`:`${c} <span>${n}</span>`}</li>`).join('')}</ul>`;
 // Case study: si parte dalla spiegazione, divisa in righe affiancate alle foto; poi il filmato e le foto rimaste
 const SPECIALI={veramonte:vera,'nuova-trattoria-gasometro':gaso}; // progetti con una pagina disegnata apposta
@@ -334,7 +334,8 @@ document.addEventListener('click',e=>{const m=e.target.closest('.pj>summary');if
 // qualche foto dello stesso progetto, uno stacco bianco, poi un altro progetto. Passandoci sopra si ferma.
 const RESTA=[950,1700],STACCO=600,SCATTI=5; // millisecondi per foto (da, a), durata del bianco, minimo di foto per progetto
 let coda=[],vista=false,quanti=0;
-const mini=n=>`img/mini/${n}.jpg`,mischia=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),fra=(a,b)=>a+Math.random()*(b-a);
+// in img/fila ci sono le stesse foto portate al formato di tutte le altre (700x439)
+const mini=n=>`img/${/^(wonder-ville|veramonte|nuova-trattoria-gasometro)-/.test(n)?'fila':'mini'}/${n}.jpg`,mischia=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),fra=(a,b)=>a+Math.random()*(b-a);
 // una riga sola: i riquadri sono sempre larghi circa LARGO pixel, cambia quanti ce ne stanno
 const LARGO=155,tanti=()=>{const F=$('#fila'),c=getComputedStyle(F),g=parseFloat(c.columnGap)||12,w=F.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);return Math.max(2,Math.floor((w+g)/(LARGO+g)))};
 const pesca=g=>{const su=[...$$('#fila a')].map(a=>a.dataset.p),ok=p=>!su.includes(p[0])&&(!g||VOCI.some(v=>v[3]===p&&v[0]===g));
