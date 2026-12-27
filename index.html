@@ -114,11 +114,13 @@ header .me a:last-child{margin:0}header .me a:last-child::before{width:57px;back
 #lavori .ca .alt .amb{padding:12px 0 0}
 /* claim: un gradino sopra le frasi dei capitoli */
 header~main .hero .su .ci h1{font-size:clamp(27px,2.85vw,52px)}
-.fila{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);padding:0 var(--p);margin:4px 0 clamp(12px,1.2vw,20px)}
-.fila a{display:block;position:relative;aspect-ratio:1600/1004;overflow:hidden;background:#f3f3f3}
+.fila{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1vw,18px);padding:0 var(--p);margin:4px 0 clamp(12px,1.2vw,20px)}
+.fila a{display:block;position:relative;aspect-ratio:1600/1004;overflow:hidden}
+.fila a.bianco{pointer-events:none}
 #lavori .fila img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain;transition:opacity .45s}
 #lavori .fila img.fu{opacity:0}
 .fila a:focus-visible{outline:2px solid;outline-offset:3px}
+@media(max-width:1100px){.fila{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:760px){.fila{grid-template-columns:1fr 1fr;gap:10px}}
 /* apertura: riempie esattamente lo schermo, Who comincia sotto */
 html main>.hero{display:flex;flex-direction:column;min-height:calc(100vh - 82px);min-height:calc(100svh - 82px)}
@@ -226,19 +228,27 @@ d.addEventListener('cancel',e=>{e.preventDefault();chiudi()});addEventListener('
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(q('#lg')){L=L==='it'?'en':'it';try{localStorage.setItem('aoh-lang',L)}catch{}const z=scrollY;pagina();avviaFila();scrollTo({top:z,behavior:'instant'})}else if(q('[data-x]'))chiudi();else if(b=q('a[href^="#"]')){const m=$(b.hash);if(m){e.preventDefault();const k=m.closest('details');if(k)k.open=true;if(b.hash==='#lavori')$$('#lavori details').forEach(x=>x.open=false);m.scrollIntoView({behavior:'smooth'})}}});
 // "Vedi tutti i progetti" e "Vedi i progetti" (Case studies) mostrano sempre l'indice con i capitoli chiusi; se l'indice e' gia' pulito, lo richiude
 document.addEventListener('click',e=>{const m=e.target.closest('.pj>summary');if(!m)return;const t=m.parentNode,a=[...t.querySelectorAll('details[open]')];a.forEach(x=>x.open=false);if(t.open&&a.length)e.preventDefault()});
-// Fila sotto Projects: quattro progetti a caso, sempre almeno uno per ambito, diversi a ogni ritorno.
-// Ogni PASSO cambia foto un solo riquadro, a turno; resta sempre lo stesso progetto, cosi' il clic porta dove ci si aspetta.
-const PASSO=1000;let scorsi=[],turno=0,vista=false;
-const mini=n=>`img/mini/${n}.jpg`,mischia=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-const fila=()=>{const F=$('#fila'),sc=[],di=g=>mischia(VOCI.filter(v=>v[3]&&v[3][4].length>1&&(!g||v[0]===g)&&!sc.includes(v[3])&&!scorsi.includes(v[3][0])).map(v=>v[3]))[0];
- for(const g of['i','p','t',''])  {const p=di(g)||di('');if(p)sc.push(p)}
- scorsi=sc.map(p=>p[0]);turno=0;F.innerHTML=mischia(sc).map(p=>`<a href="#${p[0]}" data-n="0" aria-label="${p[1].replace(/<[^>]*>/g,' ').replace(/"/g,'&quot;')}"><img src="${mini(p[4][0])}" width="700" height="439" alt="" loading="lazy"></a>`).join('')};
+// Fila sotto Projects: progetti a caso, diversi a ogni ritorno. Ogni riquadro va per conto suo, con tempi casuali:
+// qualche foto dello stesso progetto, uno stacco bianco, poi un altro progetto. Passandoci sopra si ferma.
+const RESTA=[3500,6500],STACCO=700,SCATTI=3; // millisecondi per foto (da, a), durata del bianco, foto per progetto
+let coda=[],vista=false,quanti=0;
+const mini=n=>`img/mini/${n}.jpg`,mischia=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),fra=(a,b)=>a+Math.random()*(b-a);
+const tanti=()=>innerWidth<=760?6:innerWidth<=1100?8:12;
+const pesca=g=>{const su=[...$$('#fila a')].map(a=>a.dataset.p),ok=p=>!su.includes(p[0])&&(!g||VOCI.some(v=>v[3]===p&&v[0]===g));
+ let n=coda.findIndex(ok);if(n<0){coda.push(...mischia(P.filter(p=>!coda.includes(p))));n=coda.findIndex(ok)}return coda.splice(n,1)[0]};
+const carica=(a,p,n)=>{const m=new Image();m.src=mini(p[4][n]);m.alt='';m.className='fu';return m.decode().then(()=>{if(!a.isConnected)return;const v=a.querySelectorAll('img');a.append(m);m.offsetWidth;m.className='';setTimeout(()=>v.forEach(x=>x.remove()),500)})};
+const veste=(a,p)=>{a.dataset.p=p[0];a.dataset.n=0;a.href='#'+p[0];a.setAttribute('aria-label',p[1].replace(/<[^>]*>/g,' '))};
+const fila=()=>{const F=$('#fila');quanti=tanti();F.innerHTML='';const primi=['i','p','t'].map(g=>pesca(g));while(primi.length<quanti){const p=pesca();if(!primi.includes(p))primi.push(p)}
+ mischia(primi).forEach(p=>{const a=document.createElement('a');veste(a,p);a.innerHTML=`<img src="${mini(p[4][0])}" width="700" height="439" alt="" loading="lazy">`;a.t=performance.now()+fra(900,RESTA[1]);F.append(a)})};
+const cambia=a=>{const p=P.find(p=>p[0]===a.dataset.p),n=+a.dataset.n+1,dopo=()=>{a.t=performance.now()+fra(...RESTA)};a.t=1/0;
+ if(n<Math.min(SCATTI,p[4].length)){a.dataset.n=n;carica(a,p,n).then(dopo,dopo);return}
+ a.classList.add('bianco');a.querySelectorAll('img').forEach(x=>x.className='fu');
+ setTimeout(()=>{if(!a.isConnected)return;const q=pesca();veste(a,q);a.innerHTML='';const via=()=>{a.classList.remove('bianco');dopo()};carica(a,q,0).then(via,via)},450+STACCO)};
 const occhio=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(vista&&!v)fila();vista=v});
 const avviaFila=()=>{fila();occhio.disconnect();vista=false;occhio.observe($('#fila'))};
 const fermo=matchMedia('(prefers-reduced-motion:reduce)');
-setInterval(()=>{if(!vista||document.hidden||d.open||fermo.matches)return;const A=$$('#fila a'),a=A[turno++%A.length];if(!a||a.matches(':hover,:focus-visible'))return;
- const p=P.find(p=>'#'+p[0]===a.hash),n=(+a.dataset.n+1)%p[4].length,m=new Image();m.src=mini(p[4][n]);m.alt='';m.className='fu';
- m.decode().then(()=>{if(!a.isConnected)return;a.dataset.n=n;const v=a.querySelector('img');a.append(m);m.offsetWidth;m.className='';setTimeout(()=>v.remove(),500)}).catch(()=>{})},PASSO);
+setInterval(()=>{if(!vista||document.hidden||d.open||fermo.matches)return;const o=performance.now();$$('#fila a').forEach(a=>{if(o>a.t&&!a.matches(':hover,:focus-visible'))cambia(a)})},150);
+addEventListener('resize',()=>{if(tanti()!==quanti)fila()});
 d.addEventListener('close',fila);
 // Foto di un progetto: si apre a tutto schermo, si ingrandisce (clic, rotellina, due dita, + e -) e si trascina con la manina.
 // Chiudi, Esc e il tasto indietro riportano alla scheda, nello stesso punto.
