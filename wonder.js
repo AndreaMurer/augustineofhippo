@@ -1,13 +1,13 @@
 // Scheda di Wonder Ville: il container da aprire a mano e una sezione per ogni edificio.
 const WONDER={
 it:{h:'Aprilo tu',p:'Trascina il cursore: il container diventa una casa. Dal vero basta girare una manovella.',s:[
- ['casa','La Casa di Babbo Natale','Tre moduli, circa 45 metri quadrati, e una torre alta 8,70 metri. Il tetto è ripiegato nel modulo centrale: le due falde escono, ruotano e si chiudono sul colmo. A fine evento la sequenza si inverte e tutto rientra nel container.'],
- ['fabbrica','La Fabbrica','Si parte da tre moduli e si può raddoppiare a sei. Con le falde si alza anche il lucernario a tutta lunghezza. Finito il Natale basta cambiare allestimento e diventa un birrificio.'],
- ['posta','L’Ufficio Postale','Il più piccolo: due moduli, circa 30 metri quadrati, e la stessa torre della Casa. Qui la falda si apre in due tempi, prima si alza e poi si allunga fino al colmo.']]},
+ ['casa','La Casa','In un villaggio natalizio è la Casa di Babbo Natale. In una sagra diventa un’osteria, in una fiera una sala per incontri, laboratori e spettacoli. Tre moduli, circa 45 metri quadrati, e una torre alta 8,70 metri. Il tetto è ripiegato nel modulo centrale: le due falde escono, ruotano e si chiudono sul colmo. A fine evento la sequenza si inverte e tutto rientra nel container.'],
+ ['fabbrica','La Fabbrica','A Natale è la fabbrica dei giocattoli, in autunno un birrificio, in ogni stagione un mercato coperto. Si parte da tre moduli e si può raddoppiare a sei. Con le falde si alza anche il lucernario a tutta lunghezza.'],
+ ['posta','La Posta','A Natale è l’ufficio dove si spediscono le letterine. Poi può essere una biglietteria, un punto informazioni, una bottega o una cioccolateria. È il più piccolo: due moduli, circa 30 metri quadrati, e la stessa torre della Casa. Qui la falda si apre in due tempi, prima si alza e poi si allunga fino al colmo.']]},
 en:{h:'Open it yourself',p:'Drag the slider: the container becomes a house. In reality, all it takes is turning a crank.',s:[
- ['casa','Santa’s House','Three modules, about 45 square metres, and a tower 8.70 metres high. The roof is folded inside the central module: the two pitches come out, rotate and close at the ridge. When the event is over the sequence is reversed and everything goes back into the container.'],
- ['fabbrica','The Factory','It starts from three modules and can double to six. The full-length skylight rises together with the roof. Once Christmas is over, a new set-up is all it takes to turn it into a brewery.'],
- ['posta','The Post Office','The smallest one: two modules, about 30 square metres, and the same tower as the House. Here the roof opens in two steps: first it lifts, then it extends to the ridge.']]}};
+ ['casa','The House','In a Christmas village it is Santa’s House. At a food fair it becomes an inn, at a trade fair a room for talks, workshops and shows. Three modules, about 45 square metres, and a tower 8.70 metres high. The roof is folded inside the central module: the two pitches come out, rotate and close at the ridge. When the event is over the sequence is reversed and everything goes back into the container.'],
+ ['fabbrica','The Factory','At Christmas it is the toy factory, in autumn a brewery, in any season a covered market. It starts from three modules and can double to six. The full-length skylight rises together with the roof.'],
+ ['posta','The Post Office','At Christmas it is where letters to Santa are sent. Then it can be a ticket office, an information point, a shop or a chocolate shop. It is the smallest one: two modules, about 30 square metres, and the same tower as the House. Here the roof opens in two steps: first it lifts, then it extends to the ridge.']]}};
 // Perche' conviene: il confronto dei tempi, i vantaggi, le feste
 const PERCHE={
 it:{t:'Settimane contro giorni',c:[['Una struttura tradizionale','tre o quattro settimane',28],['Wonder Ville','uno o due giorni',2]],v:[
