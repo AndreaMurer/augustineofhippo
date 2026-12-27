@@ -98,12 +98,12 @@ dialog .el{padding-top:clamp(20px,2.4vw,40px)}dialog .eg>div{scroll-margin-top:6
 #lavori .mi a:nth-child(5n+3){grid-column:6/13;align-self:start}
 #lavori .mi a:nth-child(5n+4){grid-column:1/8;align-self:start}
 #lavori .mi a:nth-child(5n+5){grid-column:8/13;align-self:end}}
-/* menu: distanza identica fra tutte le voci; il filetto sta al centro dell'ultimo spazio e non occupa posto */
+/* menu: distanza identica fra le voci; prima e dopo il filetto c'e' lo stesso spazio */
 header .me{display:flex;flex-direction:row;gap:0;justify-content:flex-start}
 header .me a{display:flex;align-items:center;width:auto;margin:0}
 header .me a+a::before{content:"";flex:none;width:28px;height:1em}
-header .me a:last-child{margin:0}header .me a:last-child::before{background:linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
-@media(max-width:759px){header .me a+a{flex:1 1 auto}header .me a+a::before{flex:1 1 0;width:auto;min-width:8px}}
+header .me a:last-child{margin:0}header .me a:last-child::before{width:57px;background:linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
+@media(max-width:759px){header .me a+a{flex:1 1 auto}header .me a+a::before{flex:1 1 0;width:auto;min-width:8px}header .me a:last-child{flex-grow:2}header .me a:last-child::before{width:auto;min-width:17px}}
 @media(max-width:279px){header .me{flex-direction:column}header .me a+a::before{display:none}}
 .ca{padding:8px var(--p) 0}
 .ca summary{list-style:none;cursor:pointer;width:fit-content;padding:7px 0}
