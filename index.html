@@ -154,11 +154,15 @@ html .ab .sl{grid-column:7/13;justify-self:end;margin:0;width:100%;max-width:420
 .al:focus-visible{text-decoration-thickness:3px}
 #lavori .cs:has(+.fila){margin-bottom:14px}
 #fila:has(+#tutti-p[open]),#progetti:has(~#tutti-p[open]) .sg{display:none}
+.zf{position:absolute;z-index:1;top:calc(50% + 26px);margin-top:-24px;width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#000;cursor:pointer}
+.zf[data-zf="-1"]{left:16px}.zf[data-zf="1"]{right:16px}
+.zf:hover{background:#fff}.zf:focus-visible{outline:2px solid #000;outline-offset:2px}
+@media(max-width:760px) and (orientation:portrait){.zf{top:auto;bottom:28px;margin:0}}
 </style></head><body>
 <header><a class="logo" href="#su">Augustine of Hippo</a><nav class="me" lang="en"><a href="#who">Who</a><a href="#why">Why</a><a href="#how">How</a><a href="#lavori">What</a><a href="#contatti">Contact</a></nav><button id="lg"></button><button id="mn" aria-expanded="false"></button></header><main id="su"></main>
 <footer id="contatti"><h2 class="tz" lang="en">Contact <span class="sg">us</span></h2><div class="cu"><div class="man gr" id="man"></div>
 <form id="mod"><label><span data-i="f1">Name</span> <i>*</i><input name="nome" autocomplete="name" required></label><label>E-mail <i>*</i><input name="email" type="email" autocomplete="email" required></label><label><span data-i="f3">Telephone</span><input name="tel" type="tel" autocomplete="tel"></label><label><span data-i="f4">Message</span> <i>*</i><textarea name="msg" rows="5" required></textarea></label><p class="nt"><span id="nota"></span> <a href="#privacy">Privacy</a></p><button data-i="f5">Send</button><input name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><p id="esito" role="status"></p></form></div>
-<p class="ch"><b>Augustine of Hippo</b> 2025®</p><p class="le"><span id="riga"></span> <a href="#privacy">Privacy</a></p></footer><dialog id="d"></dialog><dialog id="z"><div class="zb"><button data-z="-1">−</button><button data-z="1">+</button><button class="x" data-zx autofocus></button></div><div class="zc"><img alt="" draggable="false"></div></dialog>
+<p class="ch"><b>Augustine of Hippo</b> 2025®</p><p class="le"><span id="riga"></span> <a href="#privacy">Privacy</a></p></footer><dialog id="d"></dialog><dialog id="z"><div class="zb"><button data-z="-1">−</button><button data-z="1">+</button><button class="x" data-zx autofocus></button></div><div class="zc"><img alt="" draggable="false"></div><button class="zf" data-zf="-1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button class="zf" data-zf="1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
 <script src="progetti.js"></script><script src="testi.js"></script><script src="modulo.js"></script><script src="privacy.js"></script><script src="studio.js"></script><script src="vetrina.js"></script><script>const P=[ // id, nome, cliente, sintesi, immagini, fondo, inchiostro
 ['sbang','SBANG','SBANG Watch','Un orologio analogico ripensato da capo: nome, forma, funzioni e brevetti.',["sbang-1", "sbang-2", "sbang-3", "sbang-4", "sbang-5", "sbang-6"]],
 ['tooa','TOOA','TOOA','Un’Ape Piaggio che consegna, promuove e diventa gelateria.',["tooa-1", "tooa-2", "tooa-3", "tooa-4", "tooa-5", "tooa-6"]],
@@ -265,29 +269,33 @@ setInterval(()=>{if(!vista||document.hidden||d.open||fermo.matches)return;const 
 addEventListener('resize',()=>{if(tanti()!==quanti)fila()});
 d.addEventListener('close',()=>{d.querySelectorAll('video').forEach(v=>v.pause());fila()});
 // Foto di un progetto: si apre a tutto schermo, si ingrandisce (clic, rotellina, due dita, + e -) e si trascina con la manina.
+// Freccette, tasti freccia o dito di lato passano alla foto precedente o successiva dello stesso progetto.
 // Chiudi, Esc e il tasto indietro riportano alla scheda, nello stesso punto.
-const z=$('#z'),zc=$('.zc'),zi=$('.zc img');let e0=1,k=1,X=0,Y=0,giusto=1,mosso=false,pz=null;const dita=new Map();
+const z=$('#z'),zc=$('.zc'),zi=$('.zc img');let e0=1,k=1,X=0,Y=0,giusto=1,mosso=false,doppio=false,pz=null;const dita=new Map();
 const metti=()=>{const W=zc.clientWidth,H=zc.clientHeight,w=zi.naturalWidth*e0*k,h=zi.naturalHeight*e0*k;
  X=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,X));Y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,Y));
  zi.style.transform=`translate(${X}px,${Y}px) scale(${e0*k})`;zc.classList.toggle('gr2',k>1.01);
  $('[data-z="-1"]').disabled=k<=1.01;$('[data-z="1"]').disabled=k>=giusto-.01};
 const adatta=()=>{if(!z.open||!zi.naturalWidth)return;e0=Math.min(zc.clientWidth/zi.naturalWidth,zc.clientHeight/zi.naturalHeight);giusto=Math.max(3,Math.min(6,2/e0));k=1;metti()};
 const zoom=(n,x=zc.clientWidth/2,y=zc.clientHeight/2)=>{n=Math.max(1,Math.min(giusto,n));X=x-(x-X)*n/k;Y=y-(y-Y)*n/k;k=n;metti()};
-const apri=m=>{d.querySelectorAll('video').forEach(v=>v.pause());zi.src=m.currentSrc||m.src;zi.alt=m.alt;$('[data-zx]').textContent=T[L].x;const q=L==='it'?['Riduci','Ingrandisci']:['Zoom out','Zoom in'];$('[data-z="-1"]').setAttribute('aria-label',q[0]);$('[data-z="1"]').setAttribute('aria-label',q[1]);
- dita.clear();history.pushState({...history.state,foto:1},'');z.showModal();zi.decode().then(adatta,adatta)};
+let serie=[],qui=0;
+const mostra=n=>{qui=(n+serie.length)%serie.length;const m=serie[qui];zi.src=m.src;zi.alt=m.alt;k=1;zi.decode().then(adatta,adatta);[1,-1].forEach(x=>new Image().src=serie[(qui+x+serie.length)%serie.length].src)};
+const apri=m=>{d.querySelectorAll('video').forEach(v=>v.pause());serie=[...d.querySelectorAll('img[role=button]')];
+ $$('.zf').forEach((b,x)=>{b.hidden=serie.length<2;b.setAttribute('aria-label',(L==='it'?['Foto precedente','Foto successiva']:['Previous photo','Next photo'])[x])});$('[data-zx]').textContent=T[L].x;const q=L==='it'?['Riduci','Ingrandisci']:['Zoom out','Zoom in'];$('[data-z="-1"]').setAttribute('aria-label',q[0]);$('[data-z="1"]').setAttribute('aria-label',q[1]);
+ dita.clear();history.pushState({...history.state,foto:1},'');z.showModal();mostra(serie.indexOf(m))};
 const viaFoto=()=>{if(z.open)history.back()};
 addEventListener('popstate',e=>{const f=e.state&&e.state.foto;if(z.open&&!f)z.close();else if(!z.open&&f)history.back()});
 if(history.state&&history.state.foto)history.back();
 z.addEventListener('cancel',e=>{e.preventDefault();viaFoto()});addEventListener('resize',adatta);
-z.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('zx'in b.dataset)viaFoto();else zoom(k*(b.dataset.z>0?1.5:1/1.5))});
-z.addEventListener('keydown',e=>{const p={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(e.key==='+'||e.key==='=')zoom(k*1.5);else if(e.key==='-')zoom(k/1.5);else if(p){X+=p[0];Y+=p[1];metti();e.preventDefault()}});
+z.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('zx'in b.dataset)viaFoto();else if(b.dataset.zf)mostra(qui+ +b.dataset.zf);else zoom(k*(b.dataset.z>0?1.5:1/1.5))});
+z.addEventListener('keydown',e=>{const p={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(e.key==='+'||e.key==='=')zoom(k*1.5);else if(e.key==='-')zoom(k/1.5);else if(p&&k<=1.01){if(p[0]){mostra(qui-Math.sign(p[0]));e.preventDefault()}}else if(p){X+=p[0];Y+=p[1];metti();e.preventDefault()}});
 const pt=e=>{const r=zc.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},due=()=>{const[a,b]=[...dita.values()];return[Math.hypot(a[0]-b[0],a[1]-b[1]),(a[0]+b[0])/2,(a[1]+b[1])/2]};
 zc.addEventListener('wheel',e=>{e.preventDefault();zoom(k*Math.exp(-e.deltaY*(e.deltaMode?.05:.0018)),...pt(e))},{passive:false});
-zc.addEventListener('pointerdown',e=>{if(e.button)return;zc.setPointerCapture(e.pointerId);dita.set(e.pointerId,pt(e));if(dita.size===1){mosso=false;pz=pt(e);zc.classList.add('tr')}else mosso=true});
+zc.addEventListener('pointerdown',e=>{if(e.button)return;zc.setPointerCapture(e.pointerId);dita.set(e.pointerId,pt(e));if(dita.size===1){mosso=doppio=false;pz=pt(e);zc.classList.add('tr')}else mosso=doppio=true});
 zc.addEventListener('pointermove',e=>{const v=dita.get(e.pointerId);if(!v)return;const n=pt(e);
  if(dita.size===2){const a=due();dita.set(e.pointerId,n);const b=due();X+=b[1]-a[1];Y+=b[2]-a[2];zoom(k*b[0]/(a[0]||1),b[1],b[2])}
  else{dita.set(e.pointerId,n);if(!mosso&&Math.hypot(n[0]-pz[0],n[1]-pz[1])<6)return;mosso=true;X+=n[0]-v[0];Y+=n[1]-v[1];metti()}});
-const su=e=>{if(!dita.delete(e.pointerId))return;if(!dita.size){zc.classList.remove('tr');if(!mosso&&e.type==='pointerup')zoom(k>1.01?1:Math.min(giusto,2.5),...pt(e))}};
+const su=e=>{if(!dita.delete(e.pointerId))return;if(!dita.size){zc.classList.remove('tr');const n=pt(e),x=n[0]-pz[0];if(mosso&&!doppio&&k<=1.01&&e.type==='pointerup'&&serie.length>1&&Math.abs(x)>45&&Math.abs(x)>Math.abs(n[1]-pz[1]))mostra(qui-Math.sign(x));else if(!mosso&&e.type==='pointerup')zoom(k>1.01?1:Math.min(giusto,2.5),...pt(e))}};
 zc.addEventListener('pointerup',su);zc.addEventListener('pointercancel',su);
 d.addEventListener('click',e=>{const m=e.target.closest('img[role=button]');if(m)apri(m)});
 d.addEventListener('keydown',e=>{const m=e.target.closest('img[role=button]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();apri(m)}});
