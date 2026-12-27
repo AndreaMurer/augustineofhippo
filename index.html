@@ -124,8 +124,9 @@ header~main .hero .su .ci h1{font-size:clamp(27px,2.85vw,52px)}
 html main>.hero{display:flex;flex-direction:column;min-height:0}
 html main>.hero{padding-bottom:clamp(48px,5vw,92px)}html main>.hero .fr{padding-top:clamp(34px,3vw,60px)}@media(min-width:761px) and (orientation:landscape){.hero .su img{max-height:46svh;width:auto;max-width:100%;justify-self:end}html main>.hero{min-height:calc(100svh - 82px - 118px)}}
 .hero .su{margin-block:auto}
-@media(max-width:760px){html main>.hero{min-height:calc(100svh - 84px + 14px)!important;padding-top:46px!important;padding-bottom:24px;box-sizing:border-box}html main>.hero .su{margin-block:0!important;flex:1 0 auto;display:flex;flex-direction:column}.hero .su img{margin-top:auto!important;align-self:flex-end}html main>.hero .su .ci{padding-bottom:8px}html main>.hero .fr{padding-top:52px!important;margin:0!important}html main>.hero::after{content:"";flex:1 0 0}}
-.wh .gg span{display:block;text-wrap:balance}@media(min-width:761px){html .gd.ab{grid-template-columns:minmax(0,1fr) min(420px,28vw);column-gap:clamp(28px,3vw,56px)}html .ab .wh{grid-column:1}html .ab .sl{grid-column:2}html .ab .wh .gg{max-width:none;font-size:clamp(20px,2vw,40px);line-height:1.22}}@media(min-width:900px){.wh .gg span{white-space:nowrap}}
+@media(max-width:760px) and (hover:none){html main>.hero{min-height:calc(100svh - 84px + 14px)!important;padding-top:46px!important;padding-bottom:24px;box-sizing:border-box}html main>.hero .su{margin-block:0!important;flex:1 0 auto;display:flex;flex-direction:column}.hero .su img{margin-top:auto!important;align-self:flex-end}html main>.hero .su .ci{padding-bottom:8px}html main>.hero .fr{padding-top:52px!important;margin:0!important}html main>.hero::after{content:"";flex:1 0 0}}
+@media(max-width:760px) and (max-height:600px) and (hover:none){html main>.hero{padding-top:28px!important;padding-bottom:10px}html main>.hero .fr{padding-top:36px!important}}
+.wh .gg span{display:block;text-wrap:balance}@media(min-width:761px){html .gd.ab{grid-template-columns:minmax(0,1fr) min(420px,28vw)!important;column-gap:clamp(28px,3vw,56px)}html .gd.ab>.wh{grid-column:1!important}html .gd.ab>.sl{grid-column:2!important}html .ab .wh .gg{max-width:none;font-size:clamp(20px,2vw,40px);line-height:1.22}}@media(min-width:1180px){.wh .gg span{white-space:nowrap}}
 @media(max-width:760px){html main>.hero{min-height:calc(100svh - 84px - 96px)}}
 @media(min-width:761px) and (orientation:portrait){.hero .su{display:block}.hero .su img{display:block;width:82%;margin:44px 0 -7.4% auto}
 header~main .hero .su .ci h1{font-size:clamp(36px,5.2vw,64px)}html[lang] main>.hero .fr{font-size:clamp(28px,3.9vw,46px)}}
@@ -213,6 +214,7 @@ a.mk,dialog .t a.mk,.cy p a.mk{color:inherit;margin:0;text-decoration:underline;
 .cvv{margin:clamp(24px,3.5vw,64px) 0 var(--g)}.cvs{display:grid;cursor:pointer}dialog .cvs img,.cvs img{grid-area:1/1;display:block;width:100%;height:auto;margin:0;opacity:0}.cvs img.era{opacity:1}.cvs img.on{opacity:1;position:relative;z-index:1;animation:entra .7s ease}@keyframes entra{from{opacity:0}}@media(prefers-reduced-motion:reduce){.cvs img.on{animation:none}}.cvb{display:flex;flex-wrap:wrap;gap:4px 22px;padding:14px var(--p) 0}.cvb button{font:inherit;font-size:clamp(16px,1.25vw,21px);min-height:44px;padding:0;border:0;background:none;color:var(--q);cursor:pointer;border-bottom:2px solid transparent}.cvb button[aria-pressed=true]{color:#000;border-color:#000}
 .cvb button:focus-visible{outline:2px solid #000;outline-offset:3px}
 @media(max-width:760px){dialog .g{gap:14px}dialog .g img:nth-child(n){grid-column:1/-1}dialog .g img:nth-child(5n+2){grid-column:1/7}dialog .g img:nth-child(5n+3){grid-column:7/13;align-self:end;margin-top:34px}dialog .g img:nth-child(5n+4){grid-column:3/13}dialog .g img:nth-child(5n){grid-column:1/11}dialog .g img:nth-child(5n+2):last-child{grid-column:3/13}}
+.gb [data-c][aria-pressed=true]{background:#000;color:#fff}.gb [data-c]::before{display:none!important}
 /* Veramonte */
 .vw{padding-top:clamp(40px,5.5vw,100px)}.fm.fl video{background:#fff}
 .vp{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2vw,36px) var(--g);align-items:center;margin:clamp(20px,3vw,60px) 0 clamp(60px,7vw,130px)}
@@ -344,7 +346,7 @@ document.addEventListener('click',e=>{const v=e.target.closest('video[controls]'
 document.addEventListener('click',e=>{const m=e.target.closest('.pj>summary');if(!m)return;const t=m.parentNode,a=[...t.querySelectorAll('details[open]')];a.forEach(x=>x.open=false);if(t.open&&a.length)e.preventDefault()});
 // Fila sotto Projects: progetti a caso, diversi a ogni ritorno. Ogni riquadro va per conto suo, con tempi casuali:
 // qualche foto dello stesso progetto, uno stacco bianco, poi un altro progetto. Passandoci sopra si ferma.
-const SCATTI=5,pochi=()=>quanti<=2,RESTA=()=>pochi()?[1600,2650]:[2200,3600],STACCO=()=>pochi()?600:900,SFUMA=()=>pochi()?900:1200; // con due riquadri si va piu' svelti // millisecondi per foto (da, a), durata del bianco, minimo di foto per progetto
+const SCATTI=5,pochi=()=>quanti<=2,RESTA=()=>[1300,2200],STACCO=()=>450,SFUMA=()=>800; // millisecondi per foto (da, a), durata del bianco, minimo di foto per progetto
 let coda=[],vista=false,quanti=0;
 // in img/fila ci sono le stesse foto portate al formato di tutte le altre (700x439)
 const mini=n=>`img/${/^(cascina|wonder-ville|veramonte|nuova-trattoria-gasometro)-/.test(n)?'fila':'mini'}/${n}.jpg`,mischia=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),fra=(a,b)=>a+Math.random()*(b-a);
