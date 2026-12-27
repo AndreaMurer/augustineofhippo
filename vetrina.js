@@ -4,5 +4,5 @@
 const VETRINA=[
 ['i',[[1,['proximo','magic-desk','cocktail-magic-cabinet','sit-stand']]]],
 ['p',[[1,['sbang','tooa','sound-fidelity','agricooltur']]]],
-['t',[[1,['villaggio-di-natale','casetta-pop-up']]]]
+['t',[[1,['villaggio-di-natale','casetta-pop-up','wonder-ville']]]]
 ];
