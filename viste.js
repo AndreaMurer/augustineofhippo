@@ -22,3 +22,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('.suo');if(!b)ret
 const SUONI={'stick-it':'stick-it','jelly-fish':'mare',shrimp:'mare'};
 const suono=id=>SUONI[id]?`<audio loop preload="none" src="video/audio/${SUONI[id]}.m4a"></audio><button type="button" class="suo" aria-pressed="false">Audio</button>`:'';
 document.addEventListener('close',e=>e.target.querySelectorAll&&e.target.querySelectorAll('audio').forEach(a=>a.pause()),true);
+// Brani famosi dei filmati originali: solo il collegamento al video ufficiale, niente registrazioni sul sito
+const BRANI={'stick-it':['Il filmato originale girava su “You Spin Me Round” dei Dead or Alive.','The original clip ran to “You Spin Me Round” by Dead or Alive.','https://www.youtube.com/watch?v=PGNiXGX2nLU']};
+const brano=id=>{const b=BRANI[id];return b?`<p class="bra">${b[L==='it'?0:1]} <a href="${b[2]}" target="_blank" rel="noopener">${L==='it'?'Ascoltala su YouTube':'Listen on YouTube'}</a></p>`:''};
