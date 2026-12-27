@@ -3,7 +3,7 @@ const KEYCLIENTS=['Agricooltur','AI Studio','Astor City Car','Aurora','Brionvega
 const STUDIO={
 it:{
  w:'Progetti di Interior, Product e Temporary Design.',
- wl:'Vedi tutti i progetti',
+ wl:'Vedi tutti i progetti', wc:'Vedi i progetti',
  lt:'Leggi tutto',
  pc:'L’approccio e due esempi',
  pi:'Lo studio e il nome',
@@ -21,7 +21,7 @@ it:{
  e:[['Startup di citycar elettrica','AOH ha proposto soluzioni alternative per volante, strumentazione, comandi e plancia, con particolare attenzione a ergonomia e sicurezza. Per la movimentazione dei sedili, è stato ideato un modulo che all’occorrenza scompare, ottimizzando lo spazio e incrementando la versatilità del veicolo.'],['Allestimento di mezzi speciali (street food e simili)','AOH ha progettato per il mercato “after-market” un cassone in vetroresina da installare sul pianale dell’Ape Piaggio, trasformandola in un veicolo di lavoro versatile, durevole e intuitivo. Il progetto ha colmato un vuoto di mercato nell’ambito after-market, offrendo una soluzione pratica e modulare.']]},
 en:{
  w:'Interior, Product and Temporary Design projects.',
- wl:'See all projects',
+ wl:'See all projects', wc:'See the projects',
  lt:'Read more',
  pc:'Our approach and two examples',
  pi:'The studio and the name',
