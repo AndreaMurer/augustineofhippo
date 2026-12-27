@@ -9,7 +9,7 @@ en:{h:'Open it yourself',p:'Drag the slider and the container becomes a house.',
  ['fabbrica','The Factory','It starts from three modules and can double to six. The full-length skylight rises together with the roof. Once Christmas is over, a new set-up is all it takes to turn it into a brewery.'],
  ['posta','The Post Office','The smallest one: two modules, about 30 square metres, and the same tower as the House. Here the roof opens in two steps: first it lifts, then it extends to the ridge.']]}};
 const wonder=(L,im)=>{const w=WONDER[L],I=(c,...n)=>`<div class="wi w${c}">${n.map(k=>im('wonder-ville-'+k)).join('')}</div>`,
- vi=(f,t)=>`<figure class="wf"><video controls controlslist="nodownload" playsinline muted loop preload="none" poster="video/wonder-ville-${f}.jpg" width="1280" height="720" aria-label="Video: ${t}"><source src="video/wonder-ville-${f}.mp4" type="video/mp4"></video></figure>`,
+ vi=(f,t)=>`<figure class="wf"><video playsinline muted loop preload="none" poster="video/wonder-ville-${f}.jpg" width="1280" height="720" aria-label="Video: ${t}"><source src="video/wonder-ville-${f}.mp4" type="video/mp4"></video></figure>`,
  bl=(c,[f,t,p],e='')=>`<section class="wb ${c}"><div class="wv"><h3>${t}</h3><p>${p}</p>${e}</div>${vi(f,t)}</section>`;
  return `<section class="wv"><h3>${w.h}</h3><p>${w.p}</p><div class="wa"><canvas width="1040" height="585" aria-hidden="true"></canvas><input type="range" min="0" max="59" value="0" step="1" aria-label="${w.h}"></div></section>`+
  bl('a',w.s[0])+I('y',8,2)+I('x',3,7)+bl('b',w.s[1])+I('k',11,1)+I('y',10,4)+bl('c',w.s[2],im('wonder-ville-6'))+`<div class="wg">${vi('giorno','Wonder Ville')}</div>`+I('u',9)};
