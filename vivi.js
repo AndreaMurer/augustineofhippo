@@ -21,7 +21,8 @@ const mare=(c,a,via,t,col)=>{const L=262;giro(c,()=>{c.beginPath();c.rect(0,0,12
 })};
 // ---------- Jelly Fish in sezione: i profili sono quelli del disegno originale
 const CORPO='M60 14C72 52 132 112 193 142Q205 143 205 132V86H366L380 71H818V56H214Q205 56 205 47V14Z',MANO='M260 97V146Q262 157 276 159Q325 165 364 157L372 152C410 118 446 105 490 104L858 92C912 90 924 118 962 204Q980 232 998 208L1041 150V136H975C940 116 916 74 872 73H475L425 72C414 92 412 113 392 114H335V122Q334 146 306 146H290Q274 145 274 128V99Z',SPOLA='M262 14C256 34 270 50 304 50C322 50 322 33 338 33H378C398 33 396 51 416 51H826C878 52 908 66 935 86V28H921V14Z',TAPPO='M993 130C1022 112 1044 70 1050 26V14H1012V28H993Z',VERDE='#86c940',NERO='#23262b',MEDIO='#4a4f57';
-const jelly=(c,p,t)=>{c.lineJoin=c.lineCap='round';const s=26*seg(p,0,.38),pe=24*seg(p,.03,.36),d=s*.55+Math.pow(cl((p-.36)/.5),1.7)*1150,a=1-seg(p,.42,.86);mare(c,a,0,t,VERDE);
+const jelly=(c,p,t)=>{c.lineJoin=c.lineCap='round';// come nel video originale: chiusa, la manopola tocca la testa; scorre di 75 e i perni escono solo quando il loro bordo trova la cavita'
+ const s=-51+75*seg(p,.03,.42),cx=Math.min(19,Math.max(0,4+s)),pe=(19-Math.sqrt(361-cx*cx))+9*sm((s-14)/9),d=-8+8*sm(pe/19)+Math.pow(cl((p-.36)/.5),1.7)*1150,a=1-seg(p,.42,.86);mare(c,a,0,t,VERDE);
  giro(c,()=>{c.translate(60,566);c.scale(.92,.92);c.beginPath();c.rect(-80,-240,1420,480);c.clip();
   // dentro: ombra scura della cavita'
   F(c,`M205 -60H${1040+s}V60H205Z`,'#f1f1ef',null);
@@ -29,18 +30,23 @@ const jelly=(c,p,t)=>{c.lineJoin=c.lineCap='round';const s=26*seg(p,0,.38),pe=24
   const due=f=>{giro(c,()=>{c.scale(1,-1);f(1)});giro(c,()=>f(0))};
   giro(c,()=>{c.translate(d,0);cavo(c,'M1118 20C1190 34 1260 58 1420 96',15,'#f2a6bd','#c2577a');due(()=>{F(c,SPOLA,MEDIO);F(c,TAPPO,MEDIO)});F(c,'M822 0L866 44L918 0L866 -44Z','#fff');cavo(c,'M1036 0H1420',34,'#cfe3f5','#3b6fa5',7);F(c,'M930 -8H1036V8H930Q920 0 930 -8Z','#fff');F(c,'M952 -60H974V44H952Z','#fff');F(c,'M942 -62H984V-46H942ZM944 46H982V62H944Z','#fff');cavo(c,'M818 0H812',15,'#f2a6bd','#c2577a')});
   due(()=>F(c,CORPO,NERO));due(()=>giro(c,()=>{c.translate(s,0);F(c,MANO,VERDE);for(let x=0;x<6;x++)F(c,`M${394+x*14} 72a4.5 4.5 0 0 0 9 0Z`,N,null)}));
-  for(const g of[-1,1])giro(c,()=>{c.translate(331,g*(76+pe));F(c,'M-19 -26a19 19 0 0 1 38 0V26a19 19 0 0 1 -38 0Z','#ffee00');F(c,'M0 -24V22',null,N,5)});
+  for(const g of[-1,1])giro(c,()=>{c.translate(331,g*(73+pe));F(c,'M-19 -22a19 19 0 0 1 38 0V22a19 19 0 0 1 -38 0Z','#ffee00');F(c,'M0 -20V20',null,N,5)});
   F(c,new Path2D('M145 58a35 35 0 1 0 .1 0Z'),'#fff');F(c,new Path2D('M145 80a13 13 0 1 0 .1 0Z'),NERO);
   // freccia: dove si spinge
   const o=1-seg(p,.02,.2);if(o>0)giro(c,()=>{c.globalAlpha=o;const u=Math.sin(t*3)*9;F(c,`M${560+u} -152H${690+u}M${664+u} -174L${690+u} -152L${664+u} -130`,null,N,6)})})};
 // ---------- Shrimp: i due ganci restano uniti finche' il manicotto li copre
-const ARA='#ff4a1c',shrimp=(c,p,t)=>{c.lineJoin=c.lineCap='round';const s=190*seg(p,0,.4),q=cl((p-.42)/.45),z=Math.pow(q,1.6),v=z*1150,ang=-.32*sm(q*3),a=1-seg(p,.5,.86);mare(c,a,Math.pow(cl((p-.46)/.5),1.5),t,ARA);
- giro(c,()=>{c.translate(120,560);c.beginPath();c.rect(-140,-220,1320,440);c.clip();
-  cavo(c,'M-140 60C-40 60 60 6 190 0',17,'#d9b3c4','#8d4563');
-  // gancio fisso
-  F(c,'M186 -16C200 -58 290 -84 372 -84H384V-46H470Q492 -46 492 -24V2H430V34Q430 46 418 46H384V84H372C290 84 200 58 186 16Z',NERO);F(c,'M300 0a9 9 0 1 0 .1 0Z','#fff',N,1.6);
-  giro(c,()=>{c.translate(v,-z*60);cavo(c,'M720 0C860 0 960 -40 1300 -60',17,'#d9b3c4','#8d4563');giro(c,()=>{c.translate(560,20);c.rotate(ang);c.translate(-560,-20);F(c,'M436 8H498V-34H560Q572 -46 590 -46H716Q728 -46 728 -34V34Q728 46 716 46H458Q436 46 436 28Z',MEDIO);for(let k=0;k<4;k++)F(c,`M${640+k*20} -46V46`,null,N,3)});
-   giro(c,()=>{c.translate(s+sm(q*2)*150,0);F(c,'M384 -84H700C760 -86 776 -120 800 -164Q816 -186 838 -166C876 -120 892 -62 892 0S876 120 838 166Q816 186 800 164C776 120 760 86 700 84H384Z',ARA);F(c,'M838 -166C806 -110 800 -52 800 0S806 110 838 166',null,N,2);F(c,'M400 -60H640M400 60H640',null,'#c62f0a',2.5);for(let k=0;k<7;k++)F(c,`M${440+k*24} -84V-64M${440+k*24} 64V84`,null,N,2)})});
+const ARA='#ff4a1c',shrimp=(c,p,t)=>{c.lineJoin=c.lineCap='round';const s=280*seg(p,.03,.4),ap=sm((p-.42)/.13),z=Math.pow(cl((p-.54)/.4),1.7),v=z*1200,a=1-seg(p,.54,.86);mare(c,a,Math.pow(cl((p-.54)/.42),1.5),t,ARA);
+ giro(c,()=>{c.translate(40,560);c.beginPath();c.rect(-60,-220,1320,440);c.clip();
+  cavo(c,'M-60 52C20 52 90 6 190 0',17,'#d9b3c4','#8d4563');
+  // vano del manicotto
+  giro(c,()=>{c.translate(v,-z*60);F(c,`M${384+s} -50H${700+s}V50H${384+s}Z`,'#f1f1ef',null)});
+  // gancio fisso: il dente in punta scende nella sede dell'altro
+  F(c,'M186 -16C200 -58 290 -84 372 -84H384V-46H512Q532 -46 532 -26V20H474L460 -20H424V34Q424 46 412 46H384V84H372C290 84 200 58 186 16Z',NERO);F(c,'M300 -9a9 9 0 1 0 .1 0Z','#fff',N,1.6);
+  giro(c,()=>{c.translate(v+ap*10,-z*60);cavo(c,'M650 0H1180C1240 0 1300 -8 1420 -30',17,'#d9b3c4','#8d4563');
+   // gancio mobile: ruota verso il basso e il dente scivola fuori
+   giro(c,()=>{c.translate(664,0);c.rotate(-.27*ap);c.translate(-664,0);F(c,'M429 -4Q429 -15 440 -15H459L473 25H537V-46H652Q664 -46 664 -34V34Q664 46 652 46H449Q429 46 429 26Z',MEDIO);for(let k=0;k<4;k++)for(const g of[-1,1])F(c,`M${590+k*17} ${g*46}a5 5 0 0 ${g<0?1:0} 10 0Z`,N,N,1.5);F(c,'M582 -46V46',null,N,1.6)});
+   // manicotto in sezione
+   giro(c,()=>{c.translate(s-ap*10,0);for(const g of[1,-1])giro(c,()=>{c.scale(1,g);F(c,'M384 51V84H700C760 86 776 120 800 164Q816 186 838 166C876 120 892 62 892 13H700V51Z',ARA)})})});
   const o=1-seg(p,.02,.2);if(o>0)giro(c,()=>{c.globalAlpha=o;const u=Math.sin(t*3)*9;F(c,`M${470+u} -118H${600+u}M${574+u} -140L${600+u} -118L${574+u} -96`,null,N,6)})})};
 // ---------- Ape Street Food: arriva, si apre, si serve
 const ROSSO='#c5161d',vaso=(c,x,y,k,f,s)=>giro(c,()=>{c.translate(x,y);c.scale(k,k);F(c,'M-14 -24H14V-15H-14ZM-12 -15C-12 -8 -20 -8 -20 2V18Q-20 24 -14 24H14Q20 24 20 18V2C20 -8 12 -8 12 -15Z',f,s,2)});
