@@ -329,6 +329,7 @@ d.addEventListener('cancel',e=>{e.preventDefault();chiudi()});addEventListener('
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(q('#lg')){L=L==='it'?'en':'it';try{localStorage.setItem('aoh-lang',L)}catch{}const z=scrollY;pagina();avviaFila();scrollTo({top:z,behavior:'instant'})}else if(q('[data-x]'))chiudi();else if(b=q('a[href^="#"]')){const m=$(b.hash);if(m){e.preventDefault();const k=m.closest('details');if(k)k.open=true;if(b.hash==='#lavori')$$('#lavori details').forEach(x=>x.open=false);m.scrollIntoView({behavior:'smooth'})}}});
 // i filmati muti girano da soli: un clic li ferma e li fa ripartire
 document.addEventListener('click',e=>{const v=e.target.closest('video[loop]');if(v)v.paused?v.play().catch(()=>{}):v.pause()});
+document.addEventListener('click',e=>{const v=e.target.closest('video[controls]');if(v&&!v.readyState)setTimeout(()=>{if(v.paused)v.play().catch(()=>{})},60)});
 // "Vedi tutti i progetti" e "Vedi i progetti" (Case studies) mostrano sempre l'indice con i capitoli chiusi; se l'indice e' gia' pulito, lo richiude
 document.addEventListener('click',e=>{const m=e.target.closest('.pj>summary');if(!m)return;const t=m.parentNode,a=[...t.querySelectorAll('details[open]')];a.forEach(x=>x.open=false);if(t.open&&a.length)e.preventDefault()});
 // Fila sotto Projects: progetti a caso, diversi a ogni ritorno. Ogni riquadro va per conto suo, con tempi casuali:
