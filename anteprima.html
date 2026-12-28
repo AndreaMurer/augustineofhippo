@@ -260,9 +260,9 @@ a.mk,dialog .t a.mk,.cy p a.mk{color:inherit;margin:0;text-decoration:underline;
 @media(min-width:900px){
 :root{--f1:17px;--f2:clamp(19px,1.21vw,23px);--f3:clamp(23px,1.58vw,30px);--f4:clamp(29px,2.1vw,40px);--f5:clamp(38px,2.84vw,54px);--sa:clamp(18px,1.26vw,24px);--sg:clamp(72px,7.6vw,146px)}
 /* home */
-/* apertura: la composizione gia' approvata, ridotta tutta insieme; la frase riempie la riga finche' ci sta, poi va a capo per senso */
+/* apertura: la composizione gia' approvata, ridotta tutta insieme; la frase resta su tre righe */
 header~main .hero .su .ci h1{font-size:var(--f5)!important;line-height:1.08;text-wrap:wrap!important}
-.hero .su .ci h1 span{display:inline!important}.hero .su .ci h1 span:last-child{display:block!important}
+.hero .su .ci h1 span{display:block!important}
 html[lang] main>.hero .fr{font-size:var(--f4)!important;line-height:1.1}
 .hero .su .au{font-size:var(--f1)!important}
 .hero .su{grid-template-columns:minmax(0,1fr) auto!important}
@@ -276,7 +276,7 @@ main .gg{font-size:var(--f3)!important;line-height:1.25}
 main .pi>summary,#lavori .csd>summary{font-size:var(--f1)!important}
 .st .cl{font-size:var(--f2)!important;word-spacing:.14em}.st .cl a,.st .cl span{white-space:nowrap!important;word-spacing:0}
 /* contatti: a sinistra la voce dello studio, a destra il modulo */
-footer .gr{font-size:var(--f4)!important;line-height:1.1!important;max-width:19.9em}
+footer .gr{font-size:var(--f5)!important;line-height:1.08!important;max-width:19.9em}footer .gr p{margin:0!important;letter-spacing:-.045em}footer .gr p:first-child{font-size:var(--f3);line-height:1.22;letter-spacing:-.04em;margin-bottom:calc(var(--sa)*1.7)!important}
 footer #mod label{font-size:var(--f1)}
 /* Shepherd */
 #d:has(.man_){padding-inline:0}
