@@ -2,12 +2,12 @@
 const KEYCLIENTS=['Agricooltur','AI Studio','Astor City Car','Aurora','Brionvega','Sumo Design','Chris Bangle Associates','Danisi Engineering','Design Gang','Domahidy Bikes','El Ultimo Grito','Nutella Ferrero','Fresco Cycles','GTT Torino','Hugh Dutton Associates','Hennessy','IED','Juan Navarro Baldeweg Asociados','Kiteloose','Kuroshiro Rims','Lavazza','Locomotive Cycles','Niner Bikes','Magneti Marelli','Pininfarina Extra','Reikon Stem','SBANG Watch','Soema','Sound Fidelity','Technogym','Tecno','TOOA','Studio Benedetto Camerana','Studio Fuksas','Studio Rosental','Viral Bikes'];
 const STUDIO={
 it:{
- w:'Progetti di Architecture, Interior, Product e Temporary Design.',
+ w:'Progetti di Architettura, Interior, Product e Temporary Design.',
  wl:'Vedi tutti i progetti', wc:'Scopri',
  lt:'Leggi tutto',
  pc:'L’approccio e due esempi',
  pi:'Lo studio e il nome',
- a1:'<b>Augustine of Hippo è uno studio di progettazione e consulenza</b>, attivo nei settori Architecture, Interior, Product e Temporary Design.',
+ a1:'<b>Augustine of Hippo è uno studio di progettazione e consulenza</b>, attivo nei settori Architettura, Interior, Product e Temporary Design.',
  a2:'Lo studio collabora con realtà che operano in diversi ambiti, entrando rapidamente in sintonia e apportando soluzioni innovative.',
  a3:'Con un approccio fuori dagli schemi, trasferisce competenze maturate in altri settori a beneficio dell’intero processo progettuale.',
  a4:'Nato nel 2021 dall’idea di <b>Andrea Murer</b> e <b>Paolo Quirico</b>, collabora con realtà che operano in diversi ambiti, entrando rapidamente in sintonia e apportando soluzioni innovative. Con un approccio fuori dagli schemi, trasferisce competenze maturate in altri settori a beneficio dell’intero processo progettuale. Dispone di un network eterogeneo e qualificato, in grado di gestire ogni fase del progetto, dalla concezione alla realizzazione.',
