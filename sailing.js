@@ -1,7 +1,7 @@
 // I Am Sailing (Lavazza): gli spunti da cui nasce la forma, poi il caffe' che scende nel disegno e si ferma al livello giusto.
-const SAIL={it:{h:'Gli spunti',c:'Un caffè',b:['Tazzina','Bicchiere'],al:'Disegno della macchina: il caffè scende e riempie la tazza',n:['Jeep','Orologio Braun','Radio Brionvega','Leica','Diffusore Bang & Olufsen']},en:{h:'The inspirations',c:'A coffee',b:['Cup','Tumbler'],al:'Drawing of the machine: the coffee pours and fills the cup',n:['Jeep','Braun watch','Brionvega radio','Leica','Bang & Olufsen speaker']}};
+const SAIL={it:{h:'Gli spunti',c:'Un caffè',b:['Tazzina','Medio','Lungo'],al:'Disegno della macchina: il caffè scende e riempie la tazza',n:['Jeep','Orologio Braun','Radio Brionvega','Leica','Diffusore Bang & Olufsen']},en:{h:'The inspirations',c:'A coffee',b:['Espresso','Medium','Long'],al:'Drawing of the machine: the coffee pours and fills the cup',n:['Jeep','Braun watch','Brionvega radio','Leica','Bang & Olufsen speaker']}};
 // misure prese dal disegno (900x1260): b = bordo interno, f = fondo, l = livello finale, s = secondi, t = tasto premuto
-const TAZZE=[{b:[287.6,775,80,43],f:[295.5,900,46,22],l:[288,790.6,66.8,36.6],s:3.4,t:[197,399]},{b:[264,762,111,60],f:[270,993,76,31],l:[264.5,795,103,54],s:6.2,t:[321,433]}];
+const TAZZE=[{b:[287.6,775,80,43],f:[295.5,900,46,22],l:[288,790.6,66.8,36.6],s:3.4,t:[197,399],m:1},{b:[264,762,111,60],f:[270,993,76,31],l:[267,886,90.6,43.4],s:3.8,t:[259,416],m:2},{b:[264,762,111,60],f:[270,993,76,31],l:[264.5,795,103,54],s:6.2,t:[321,433],m:2}];
 const sailing=(p,im,ti='')=>{const c=SAIL[L],t=TESTI[p[0]],I=(n,w,h,k)=>`<img class="nz sp-${n}" src="img/sailing-${n}.jpg" width="${w}" height="${h}" alt="${c.n[k]}" loading="lazy">`,F=n=>`<div class="rf">${im('i-am-sailing-'+n)}</div>`;
  return `${ti}<div class="t">${t[L].a}${t[L].b||''}<p>${t.link.map(([q,u])=>`<a href="${u}" target="_blank" rel="noopener">${q}</a>`).join(' ')}</p></div>
 <section class="spu"><h3>${c.h}</h3>${I('jeep',1515,933,0)}${I('orologio',209,326,1)}${I('radio',923,836,2)}<p lang="en"><span>recognizable aesthetic/</span><span>metabolized design</span><span>timeless/contemporary/</span><span>durable shapes</span></p>${I('leica',1551,748,3)}${I('cassa',994,771,4)}</section>
@@ -15,10 +15,10 @@ const cafAvvia=R=>R.querySelectorAll('[data-esp]').forEach(s=>{const $s=q=>s.que
   co.setAttribute('d',q>0?`M${x-rx} ${y}L${fx-fr} ${fy}A${fr} ${fs} 0 0 0 ${fx+fr} ${fy}L${x+rx} ${y}A${rx} ${ry} 0 0 1 ${x-rx} ${y}Z`:'');co.style.opacity=op*.5;
   li.setAttribute('cx',x);li.setAttribute('cy',y);li.setAttribute('rx',rx);li.setAttribute('ry',ry);li.setAttribute('clip-path',`url(#bo${TAZZE.indexOf(o)})`);li.style.opacity=q>0?op:0;
   const w=4.6+.7*Math.sin(T*23),y0=YB+(y-YB)*a,y1=YB+(y+3-YB)*z;gi.setAttribute('d',z>a?`M${XB-w} ${y0}C${XB-w*.72} ${(y0+y1)/2} ${XB-w*.62} ${y1-20} ${XB-w*.66} ${y1}L${XB+w*.66} ${y1}C${XB+w*.62} ${y1-20} ${XB+w*.72} ${(y0+y1)/2} ${XB+w} ${y0}Z`:'')};
- const quadro=()=>{const o=TAZZE[k],A=.9,P=A+.9,E=P+.35,F=E+o.s,G=F+.45,H=G+2.6,Z=H+.8,ar=liscio(T/A),va=liscio((T-H)/.8);M[1+k].style.opacity=ar*(1-va);M[2-k].style.opacity=0;M[0].style.opacity=1-ar*(1-va)>.5||ar<1&&T<A?1:va?1:0;
+ const quadro=()=>{const o=TAZZE[k],A=.9,P=A+.9,E=P+.35,F=E+o.s,G=F+.45,H=G+2.6,Z=H+.8,ar=liscio(T/A),va=liscio((T-H)/.8);M[o.m].style.opacity=ar*(1-va);M[3-o.m].style.opacity=0;M[0].style.opacity=1-ar*(1-va)>.5||ar<1&&T<A?1:va?1:0;
   ta.setAttribute('cx',o.t[0]);ta.setAttribute('cy',o.t[1]);ta.style.opacity=liscio((T-A-.1)/.25)*(1-liscio((T-F)/.5));
   const g=Math.min(1,Math.max(0,(T-E)/o.s));disegna(o,g<=0?0:1-(1-g)**1.25,liscio((T-F)/.45),liscio((T-P)/.35),1-va);return T<Z};
  const segna=()=>B.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
- const parti=j=>{k=j;T=0;prima=0;segna();const n=++giro;if(calmo){T=.9+.9+.35+TAZZE[k].s+1;quadro();return}const f=t=>{if(n!==giro||!s.isConnected)return;if(vista&&!document.hidden)T+=Math.min(.05,(t-(prima||t))/1000);prima=t;if(quadro())requestAnimationFrame(f);else parti(1-k)};requestAnimationFrame(f)};
- B.forEach(b=>b.addEventListener('click',()=>parti(+b.dataset.z)));$s('.cam').addEventListener('click',()=>parti(1-k));
+ const parti=j=>{k=j;T=0;prima=0;segna();const n=++giro;if(calmo){T=.9+.9+.35+TAZZE[k].s+1;quadro();return}const f=t=>{if(n!==giro||!s.isConnected)return;if(vista&&!document.hidden)T+=Math.min(.05,(t-(prima||t))/1000);prima=t;if(quadro())requestAnimationFrame(f);else parti((k+1)%3)};requestAnimationFrame(f)};
+ B.forEach(b=>b.addEventListener('click',()=>parti(+b.dataset.z)));$s('.cam').addEventListener('click',()=>parti((k+1)%3));
  let via=false;new IntersectionObserver(e=>{vista=e[e.length-1].isIntersecting;if(vista&&!via){via=true;parti(0)}},{threshold:.35}).observe($s('.cam'))});
