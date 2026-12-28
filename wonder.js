@@ -29,7 +29,7 @@ en:{t:'Weeks versus days',c:[['A traditional structure','three or four weeks',28
 const perche=()=>{const w=PERCHE[L];return `<section class="wq"><h3>${w.t}</h3>${w.c.map(([a,b,n],k)=>`<div class="wr${k?' si':''}"><p><b>${a}</b> ${b}</p><div aria-hidden="true">${'<i></i>'.repeat(n)}</div></div>`).join('')}</section>`};
 const vantaggi=(a,b)=>`<section class="wz">${PERCHE[L].v.slice(a,b).map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</section>`;
 const wonder=(L,im)=>{const w=WONDER[L],I=(c,...n)=>`<div class="wi w${c}">${n.map(k=>im('wonder-ville-'+k)).join('')}</div>`,
- vi=(f,t)=>`<figure class="wf"><video playsinline muted loop preload="none" poster="video/wonder-ville-${f}.jpg?v=bd70c5" width="1280" height="720" aria-label="Video: ${t}"><source src="video/wonder-ville-${f}.mp4?v=bd70c5" type="video/mp4"></video></figure>`,
+ vi=(f,t)=>`<figure class="wf"><video playsinline muted loop preload="none" poster="video/wonder-ville-${f}.jpg?v=9bc1cb" width="1280" height="720" aria-label="Video: ${t}"><source src="video/wonder-ville-${f}.mp4?v=9bc1cb" type="video/mp4"></video></figure>`,
  bl=(c,[f,t,p],e='')=>`<section class="wb ${c}"><div class="wv"><h3>${t}</h3><p>${p}</p>${e}</div>${vi(f,t)}</section>`;
  return perche()+vantaggi(0,3)+`<section class="wv"><h3>${w.h}</h3><p>${w.p}</p><div class="wa"><canvas width="1040" height="585" aria-hidden="true"></canvas><input type="range" min="0" max="59" value="0" step="1" aria-label="${w.h}"></div></section>`+
  bl('a',w.s[0])+I('k',6,2)+I('x',3,7)+vantaggi(3,6)+bl('b',w.s[1])+I('k',11,1)+I('y',10,4)+`<section class="wv"><h3>${PERCHE[L].f}</h3><p>${PERCHE[L].fp}</p></section>`+bl('c',w.s[2],im('wonder-ville-8'))+`<div class="wg">${vi('giorno','Wonder Ville')}</div>`};

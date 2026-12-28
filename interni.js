@@ -15,7 +15,7 @@ en:{T:[['From drawing to colour','A small house in Turin with a façade to resto
 ['Under the roof','In the attic, beams and boards are painted in a pale colour. The space stays open: the bed, the desk, a bathroom lit by its mirror.']],
 f:['Line','Colour'],a:'Elevation of the façade',r:'How much of the new façade is shown'}};
 const tcy=([h,x])=>`<div class="cy"><p><b class="ho">${h}</b>${x}</p></div>`;
-const scalaPag=(p,im,ti='')=>{const c=SCALA[L],t=c.T.map(tcy),n=k=>`img/la-scala-sospesa-${k}.jpg?v=70f803`,F=(k,q='sx-g')=>`<div class="${q}">${im('la-scala-sospesa-'+k)}</div>`;
+const scalaPag=(p,im,ti='')=>{const c=SCALA[L],t=c.T.map(tcy),n=k=>`img/la-scala-sospesa-${k}.jpg?v=7c1e52`,F=(k,q='sx-g')=>`<div class="${q}">${im('la-scala-sospesa-'+k)}</div>`;
  return `<div class="sos sa1">${fasi(c.f,['l','c'].map((k,j)=>`<img class="nz" src="${n(k)}" width="1700" height="1546" alt="${c.a}, ${c.f[j].toLowerCase()}">`),'fil','1700/1546')}${ti?`<div class="cy">${ti}</div>`:''}${t[0]}</div>
 <div class="sos sb1 cf2">${t[1]}<div class="sx-g"><div class="vd"><img class="nz" src="${n('p')}" alt="" width="1629" height="1270"><img class="nz su" src="${n('d')}" alt="${c.T[1][0]}" width="1629" height="1270"><i></i><input type="range" min="0" max="100" value="0" step=".5" aria-label="${c.r}"></div></div></div>
 <div class="sos sa1">${F(1)}${t[2]}</div>

@@ -15,7 +15,7 @@ en:{T:[['From work to home','In via Sostegno, Turin, an industrial building beco
 g:['Drawing','Day','Night'],p:['Basement','Ground floor','First floor','Roof'],m:['Timber','Plaster','Window frames','Paving','Greenery'],mt:'Five materials',
 c:'Feasibility study, 2026.',a:['The street front','The garden side','Plan']}};
 const fasi=(N,C,cl,ra)=>`<div class="fas ${cl}"><div class="faq" style="aspect-ratio:${ra}">${C.map(c=>`<div class="ly">${c}</div>`).join('')}<i></i></div><div class="cvb">${N.map((n,k)=>`<button type="button" aria-pressed="${!k}">${n}</button>`).join('')}</div></div>`;
-const sostegno=(p,im,ti='')=>{const c=SOST[L],t=c.T.map(([h,x])=>`<div class="cy"><p><b class="ho">${h}</b>${x}</p></div>`),n=k=>`img/via-sostegno-${k}.jpg?v=70f803`,G=(a,b,h,w)=>fasi(c.g,['d'+a,a,b].map((k,j)=>`<img class="nz" src="${n(k)}" width="${w}" height="${h}" alt="${c.a[a>2?1:0]}, ${c.g[j].toLowerCase()}">`),'dgn',w+'/'+h);
+const sostegno=(p,im,ti='')=>{const c=SOST[L],t=c.T.map(([h,x])=>`<div class="cy"><p><b class="ho">${h}</b>${x}</p></div>`),n=k=>`img/via-sostegno-${k}.jpg?v=7c1e52`,G=(a,b,h,w)=>fasi(c.g,['d'+a,a,b].map((k,j)=>`<img class="nz" src="${n(k)}" width="${w}" height="${h}" alt="${c.a[a>2?1:0]}, ${c.g[j].toLowerCase()}">`),'dgn',w+'/'+h);
  return `<div class="sos sa1">${G(1,2,568,1114)}${ti?`<div class="cy">${ti}</div>`:''}${t[0]}</div>
 <div class="sos sb1">${t[1]}<div class="sx-g">${im('via-sostegno-10')}</div><div class="sx-p">${im('via-sostegno-9')}</div></div>
 <div class="sos sx-l">${im('via-sostegno-5')}</div>
