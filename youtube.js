@@ -1,5 +1,5 @@
 // Filmati con musica sul canale YouTube dello studio. Partono da soli con il suono; se il browser non lo permette partono muti.
-const TUBO={plus:'oLM2j8PhB1A','jelly-fish':'NlEwEb0beq0'};
+const TUBO={plus:'oLM2j8PhB1A'};
 const tubo=p=>TUBO[p[0]]?`<figure class="fm yt${p[0]==='stick-it'?' q1':''}" data-y="${TUBO[p[0]]}" data-n="${p[1].replace(/<[^>]*>/g,' ')}"></figure>`:'';
 const tuboAvvia=R=>R.querySelectorAll('[data-y]').forEach(b=>{const id=b.dataset.y,H='https://www.youtube-nocookie.com',f=document.createElement('iframe'),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;let stato=-9,pronto=false,muto=false,visto=false;
  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title='Video: '+b.dataset.n;
