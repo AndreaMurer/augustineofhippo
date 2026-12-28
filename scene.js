@@ -1,0 +1,35 @@
+// Danisi: scene riprese dallo stesso punto, da aprire un passo alla volta. [foto, nome it, nome en, frase it, frase en]
+const SCENE={
+'cocktail-magic-cabinet':[
+{h:['Aprilo','Open it'],p:[[42,'Chiuso','Closed','A destra si prepara: sopra c’è il piano in marmo, sotto tutto quello che serve.','The right side is for preparation: a marble worktop above, everything you need below.'],
+[44,'Il vassoio','The tray','Sotto il marmo c’è un cassetto stagno con un vassoio in acciaio. Raccoglie quello che cade dal piano, oppure si toglie e si usa per servire.','Under the marble there is a watertight drawer with a steel tray. It catches what falls from the worktop, or comes out to serve.'],
+[43,'Gli attrezzi','The tools','Bar spoon, ice scoop, pestello: un vano per ogni strumento.','Bar spoon, ice scoop, muddler: a slot for every tool.'],
+[47,'I contenitori','The containers','Shaker, mixing tin, strainer, blender: gli accessori più ingombranti stanno qui.','Shaker, mixing tin, strainer, blender: the bulkier accessories go here.'],
+[46,'Il ghiaccio','The ice','Un vano coibentato conserva il ghiaccio o le bibite fresche, come una borsa frigo.','An insulated compartment keeps ice or cold drinks, like a cool bag.']]},
+{h:['Bicchieri e bottiglie','Glasses and bottles'],p:[[49,'Chiuso','Closed','A sinistra e al centro si conserva e si serve. Il piano è un appoggio.','The left and centre are for storing and serving. The top is a surface to rest things on.'],
+[50,'I bicchieri','The glasses','Il cassetto dei bicchieri, diviso in scomparti.','The glass drawer, divided into compartments.'],
+[51,'Le bottiglie','The bottles','Sotto, lo spazio per le bottiglie.','Below, room for the bottles.']]},
+{h:['Le finiture','The finishes'],p:[[60,'Verde','Green','',''],[62,'Legno','Wood','','']]}],
+'magic-box':[
+{h:['Cosa nasconde','What it hides'],p:[[44,'Chiusa','Closed','Linee semplici, che non fanno pensare a sorprese. Non resta che aprirla.','Simple lines that do not hint at any surprises. All that is left is to open it.'],
+[45,'Aperta','Open','Sotto il coperchio c’è il vano principale. Una guarnizione di ispirazione automobilistica lo rende impermeabile.','Under the lid is the main compartment. A seal inspired by car doors makes it waterproof.'],
+[46,'Il cassetto','The drawer','I cassetti sono due, uno per lato. Quanto basta per una preziosa stilografica.','There are two drawers, one on each side. Just enough for a precious fountain pen.']]},
+{h:['La maniglia è la chiave di tutto','The handle is the key to everything'],p:[[47,'A filo','Flush','È a filo della superficie, come sulle sportive di ultima generazione.','It sits flush with the surface, as on the latest sports cars.'],
+[48,'La combinazione','The combination','Funziona come una cassaforte: si aziona contando gli scatti, secondo una sequenza.','It works like a safe: you operate it by counting the clicks, in sequence.'],
+[49,'Si apre','It opens','Se la combinazione è giusta il coperchio si sblocca, con un suono simile a quello di una portiera.','If the combination is right the lid is released, with a sound like a car door opening.']]},
+{h:['Il segreto è nella base','The secret is in the base'],p:[[54,'Chiusa','Closed','Il corpo principale ingloba un contenitore stagno per documenti.','The main body incorporates a watertight document case.'],
+[53,'Si stacca','It comes off','Contiene fogli in formato A4 e si libera solo a coperchio sollevato.','It holds A4 sheets and is released only when the lid is raised.']]}],
+'magic-desk':[
+{h:['Cosa nasconde','What it hides'],p:[[49,'Chiusa','Closed','',''],[50,'Lo scomparto nascosto','The hidden compartment','',''],[51,'Il cassetto','The drawer','','']]},
+{h:['Sotto il bordo','Under the edge'],p:[[55,'Chiuso','Closed','',''],[56,'Il portaoggetti','The tray','',''],[57,'Le prese','The sockets','',''],[59,'Al lavoro','At work','',''],[60,'In ordine','Tidy','','']]},
+{h:['Dall’altro lato','On the other side'],p:[[52,'Chiuso','Closed','',''],[53,'Il secondo cassetto','The second drawer','','']]}]};
+const FOTOD={'cocktail-magic-cabinet':[1,5,59,6],'magic-box':[7,2,5],'magic-desk':[2,65,6,5]};
+const scena=(p,k)=>{const s=SCENE[p[0]][k],i=L==='it'?0:1,f=n=>`${p[0]}-${n}`;return `<section class="sce"><h3>${s.h[i]}</h3><div class="scq">${s.p.map((x,j)=>`<img class="nz${j?'':' on'}" ${j?`data-src="img/${f(x[0])}.jpg"${insieme(f(x[0])).replace(' srcset',' data-set')}`:`src="img/${f(x[0])}.jpg"${insieme(f(x[0]))}`} width="1600" height="1004" alt="${p[1]}, ${x[1+i]}">`).join('')}</div><div class="cvb">${s.p.map((x,j)=>`<button type="button" aria-pressed="${!j}">${x[1+i]}</button>`).join('')}</div>${s.p[0][3]?`<div class="scf" aria-live="polite">${s.p.map((x,j)=>`<p${j?'':' class="on"'}>${x[3+i]}</p>`).join('')}</div>`:''}</section>`};
+const danisi=(p,im,ti='')=>{const t=TESTI[p[0]],a=FOTOD[p[0]],F=(n,k='')=>`<div class="rf ${k}">${im(p[0]+'-'+n)}</div>`,M=(k,x,y)=>`<div class="rm ${k}"><div>${x}</div><div>${y}</div></div>`;
+ return `${ti}${scena(p,0)}<div class="t">${t[L].a}${t[L].b||''}${t.link.length?`<p>${t.link.map(([q,u])=>`<a href="${u}" target="_blank" rel="noopener">${q}</a>`).join(' ')}</p>`:''}</div><div class="ap1">${F(a[0])}</div>${scena(p,1)}<div class="ap1">${M('t3',F(a[1]),F(a[2]))}</div>${scena(p,2)}${a[3]?`<div class="ap1">${F(a[3])}</div>`:''}`};
+const scenaAvvia=R=>R.querySelectorAll('.sce').forEach(s=>{const q=s.querySelector('.scq'),I=[...q.querySelectorAll('img')],B=[...s.querySelectorAll('.cvb button')],T=[...s.querySelectorAll('.scf p')];let k=0,tocco=false,vista=false;
+ const carica=()=>I.forEach(m=>{if(m.dataset.src){if(m.dataset.set)m.srcset=m.dataset.set;m.src=m.dataset.src;delete m.dataset.src}});
+ const va=n=>{n=(n+I.length)%I.length;if(n===k)return;carica();const c=k;k=n;const via=()=>{if(k!==n)return;I.forEach((m,j)=>{m.classList.toggle('on',j===n);m.classList.toggle('era',j===c)})};I[n].decode?I[n].decode().then(via,via):via();B.forEach((b,j)=>b.setAttribute('aria-pressed',j===n));T.forEach((b,j)=>b.classList.toggle('on',j===n))};
+ B.forEach((b,j)=>b.addEventListener('click',()=>{tocco=true;va(j)}));q.addEventListener('click',()=>{tocco=true;va(k+1)});
+ new IntersectionObserver(e=>{vista=e[e.length-1].isIntersecting;if(vista)carica()},{threshold:.35}).observe(q);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const lento=T.length>0,t=setInterval(()=>{if(!s.isConnected||tocco){clearInterval(t);return}if(vista&&!document.hidden)va(k+1)},lento?4200:2400)});

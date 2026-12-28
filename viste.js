@@ -1,8 +1,6 @@
 // Foto fatte dalla stessa inquadratura: una scena sola che cambia da se' o toccando i nomi. [numero della foto, italiano, inglese]
 const VISTE={
 plus:[[1,'Chiuso','Closed'],[3,'Cassetto','Drawer'],[5,'Braccio','Arm'],[2,'Giradischi','Turntable'],[4,'Musicassetta','Cassette'],[6,'Memoria esterna','External memory']],
-'magic-desk':[[1,'Chiusa','Closed'],[3,'Lo scomparto nascosto','The hidden compartment']],
-'cocktail-magic-cabinet':[[2,'Il vassoio','The tray'],[4,'Il cassetto','The drawer'],[3,'Il ghiaccio','The ice']],
 agricooltur:[[1,'Il raccolto','The harvest'],[2,'L’impianto','The system']],
 barcaggio:[[6,'Chiuso','Closed'],[3,'Aperto','Open']],
 shepherd:[[6,'Chiuso','Closed'],[4,'Aperto','Open']],
