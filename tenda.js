@@ -11,7 +11,7 @@ const tendaAvvia=R=>R.querySelectorAll('[data-tn]').forEach(s=>{const Q=[...s.qu
   const u=t=>{if(g!==giro||!s.isConnected)return;t0=t0||t;const q=Math.min(1,(t-t0)/ms),e=q*q*(3-2*q),x=e*114,y=x-14;Q.forEach(([I,f])=>{I[k].style.clipPath=`polygon(-1% 0,${x}% 0,${y}% 100%,-1% 100%)`;f.style.clipPath=`polygon(${x}% 0,calc(${x}% + var(--fi)) 0,calc(${y}% + var(--fi)) 100%,${y}% 100%)`});if(q<1)requestAnimationFrame(u);else{posa();corre=false}};requestAnimationFrame(u)};
  B.forEach((b,j)=>{b.addEventListener('click',()=>{tocco=true;va(j,1000)});sopra(b,()=>{tocco=true;va(j,1000)})});s.querySelectorAll('.tq').forEach(z=>z.addEventListener('click',()=>{tocco=true;va(k+1,1000)}));
  // le immagini si scaricano prima che la sezione arrivi in vista: al tocco sono gia' pronte
- new IntersectionObserver((e,o)=>{if(e[e.length-1].isIntersecting){o.disconnect();Q.forEach(([I])=>I.forEach(m=>m.loading='eager'))}},{rootMargin:'1200px'}).observe(s);
+ new IntersectionObserver((e,o)=>{if(e[e.length-1].isIntersecting){o.disconnect();Q.forEach(([I])=>I.forEach(m=>m.loading='eager'))}},{rootMargin:'1200px'}).observe(s.querySelector('.tq'));
  new IntersectionObserver(e=>vista=e[e.length-1].isIntersecting,{threshold:.35}).observe(s.querySelector('.tq'));if(calmo)return;
  let q=0;const t=setInterval(()=>{if(!s.isConnected||tocco){clearInterval(t);return}if(!vista||document.hidden||corre){q=0;return}if(++q>=(n>3?4:5)){q=0;va(k+1)}},500)});
 // Sit-Stand: dalle tavole tecniche ai render nelle due finiture; sotto, il dettaglio cambia insieme
