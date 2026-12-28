@@ -268,7 +268,29 @@ html[lang] main>.hero .fr{font-size:var(--f3)!important;line-height:1.2;padding-
 main .tz,footer .tz{font-size:var(--f4)!important}
 main .gg{font-size:var(--f3)!important;line-height:1.25;max-width:27em}#why .gg,#who .gg{max-width:none}
 #lavori .pr h3,#lavori .cs,.pj h4{font-size:var(--f3)!important}
-footer .gr{font-size:var(--f3)!important;line-height:1.2;max-width:19.6em}
+/* home: titoli nel primo terzo, testi tutti sullo stesso asse */
+html main>.hero .fr{padding-left:calc((100% - var(--g))/3 + var(--g))!important}
+#who,#why,#how,#clients,#lavori{display:grid;grid-template-columns:4fr 8fr;column-gap:var(--g);align-items:start}
+main>section>.tz{grid-column:1;line-height:1.05}
+#who>.ab,#why>.gg,#why>.pi,#how>.gg,#how>.pi,#clients>.cl,#lavori>.gg{grid-column:2}
+#lavori>:not(.tz):not(.gg){grid-column:1/-1;min-width:0}
+#lavori>.gg{padding-left:0!important}
+#lavori{grid-template-columns:calc((100% - var(--p)*2 - var(--g))/3 + var(--p)) minmax(0,1fr)}
+main .gg{margin-top:.12em!important}
+.st>.tz,#lavori>.tz{margin:0!important}
+main .pi>summary,#lavori .csd>summary{font-size:var(--f1)!important}
+#clients{padding-bottom:var(--sg)!important}
+.st .cl{font-size:var(--f2)!important;line-height:1.65!important;margin-top:.2em}
+html .ab{grid-template-columns:minmax(0,1fr) 272px!important}html .ab>.wh{grid-column:1!important}html .ab>.sl{grid-column:2!important}
+/* contatti: la frase chiude il sito con la stessa voce con cui si apre */
+footer{display:grid!important;grid-template-columns:4fr 8fr;column-gap:var(--g)}
+footer>.tz{align-self:start;padding:0!important;grid-column:1;grid-row:1;line-height:1.05;margin:0!important}
+footer>.cu{grid-column:2;grid-row:1;display:block;margin:0!important}
+footer>.ch,footer>.le{grid-column:1/-1}
+footer .gr{font-size:var(--f5)!important;line-height:1.08!important;max-width:19.9em;margin-top:.1em}footer .gr p:first-child{font-size:var(--f3);line-height:1.25;margin-bottom:calc(var(--sa)*1.6)!important}footer .gr p{margin:0;letter-spacing:-.04em}footer #mod{max-width:none!important;width:100%}
+footer #mod{margin-top:calc(var(--sg)*.55);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g)}
+footer #mod>label:nth-of-type(4),footer #mod>.nt,footer #mod>p{grid-column:1/-1}footer #mod label{font-size:var(--f1)}
+footer #mod>button{grid-column:1/2}
 /* Shepherd */
 #d:has(.man_){padding-inline:0}
 #d:has(.man_)>h2{font-size:var(--f5)!important;line-height:1.05;padding-top:6px}
