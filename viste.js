@@ -1,7 +1,6 @@
 // Foto fatte dalla stessa inquadratura: una scena sola che cambia da se' o toccando i nomi. [numero della foto, italiano, inglese]
 const VISTE={
 plus:[[1],[3],[5]],'cognac-v-s-o-p':[[1]], // si vedono nel filmato dei cassetti
-agricooltur:[[1,'Il raccolto','The harvest'],[2,'L’impianto','The system']],
 barcaggio:[[6,'Chiuso','Closed'],[3,'Aperto','Open']],
 shepherd:[[6,'Chiuso','Closed'],[4,'Aperto','Open']],
 'verba-volant':[[2,'Stilografica','Fountain pen'],[4,'Roller','Rollerball'],[3,'A sfera','Ballpoint']],
