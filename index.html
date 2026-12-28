@@ -389,7 +389,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('.pj>summary');if
 const SCATTI=5,pochi=()=>quanti<=2,RESTA=()=>[1300,2200],STACCO=()=>450,SFUMA=()=>800; // millisecondi per foto (da, a), durata del bianco, minimo di foto per progetto
 let coda=[],vista=false,quanti=0;
 // in img/fila ci sono le stesse foto portate al formato di tutte le altre (700x439)
-const mini=n=>`img/${/^(cascina|wonder-ville|veramonte|nuova-trattoria-gasometro)-/.test(n)?'fila':'mini'}/${n}.jpg?v=5`,mischia=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),fra=(a,b)=>a+Math.random()*(b-a);
+const mini=n=>`img/${/^(cascina|wonder-ville|veramonte|nuova-trattoria-gasometro)-/.test(n)?'fila':'mini'}/${n}.jpg?v=6`,mischia=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),fra=(a,b)=>a+Math.random()*(b-a);
 // una riga sola: i riquadri sono sempre larghi circa LARGO pixel, cambia quanti ce ne stanno
 const LARGO=155,tanti=()=>{const F=$('#fila'),c=getComputedStyle(F),g=parseFloat(c.columnGap)||12,w=F.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);return Math.max(2,Math.floor((w+g)/(LARGO+g)))};
 const pesca=g=>{const su=[...$$('#fila a')].map(a=>a.dataset.p),ok=p=>!su.includes(p[0])&&!OGGI.some(o=>o[1].includes(p[0]))&&!(LOGOP[p[0]]&&su.some(q=>LOGOP[q]===LOGOP[p[0]]))&&(!g||VOCI.some(v=>v[3]===p&&v[0]===g));
