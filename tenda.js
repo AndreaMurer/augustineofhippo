@@ -1,13 +1,17 @@
 // Tenda: piu' immagini nella stessa inquadratura, una scopre l'altra dietro a un filo giallo. Parte da sola; i nomi la comandano.
 // tenda([ [foto,...], ... ], nomi, {r:rapporto, t:titolo, c:classe}): con piu' riquadri cambiano tutti insieme
 const tenda=(Q,N,o={})=>{const b=N?`<div class="cvb">${N.map((n,k)=>`<button type="button" aria-pressed="${!k}">${n}</button>`).join('')}</div>`:'';return `<section class="tnd ${o.c||''}" data-tn>${o.t?`<h3>${o.t}</h3>`:''}<div class="tnq">${Q.map((F,j)=>`<div class="tq" style="--r:${o.r||'1600/1004'}">${F.map((f,k)=>`<img class="nz" src="img/${f}.jpg"${insieme(f)} alt="${N?N[k]:o.a||''}"${k?' loading="lazy"':''}>`).join('')}<i></i></div>${j?'':b}`).join('')}</div></section>`};
+// con il mouse basta fermarsi un attimo sul nome
+const sopra=(b,f)=>{let t;b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')t=setTimeout(f,140)});['pointerleave','pointerdown'].forEach(n=>b.addEventListener(n,()=>clearTimeout(t)))};
 const tendaAvvia=R=>R.querySelectorAll('[data-tn]').forEach(s=>{const Q=[...s.querySelectorAll('.tq')].map(q=>[[...q.querySelectorAll('img')],q.querySelector('i')]),B=[...s.querySelectorAll('.cvb button')],n=Q[0][0].length,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,giro=0,tocco=false,vista=false,corre=false;
  const posa=()=>Q.forEach(([I,f])=>{I.forEach((m,j)=>{m.style.zIndex=0;m.style.opacity=+(j===k);m.style.clipPath=''});f.style.opacity=0});posa();
  const va=async(z,ms=1700)=>{z=(z+n)%n;if(z===k)return;const g=++giro;if(corre)posa();corre=true;const c=k;k=z;B.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
   await Promise.all(Q.map(([I])=>{I[k].loading='eager';return I[k].decode?I[k].decode().catch(()=>{}):0}));if(g!==giro)return;if(calmo){posa();corre=false;return}
   Q.forEach(([I,f])=>{I[c].style.opacity=1;I[k].style.zIndex=1;I[k].style.clipPath='polygon(0 0,0 0,0 100%,0 100%)';I[k].style.opacity=1;f.style.opacity=1});let t0=0;
   const u=t=>{if(g!==giro||!s.isConnected)return;t0=t0||t;const q=Math.min(1,(t-t0)/ms),e=q*q*(3-2*q),x=e*114,y=x-14;Q.forEach(([I,f])=>{I[k].style.clipPath=`polygon(-1% 0,${x}% 0,${y}% 100%,-1% 100%)`;f.style.clipPath=`polygon(${x}% 0,calc(${x}% + var(--fi)) 0,calc(${y}% + var(--fi)) 100%,${y}% 100%)`});if(q<1)requestAnimationFrame(u);else{posa();corre=false}};requestAnimationFrame(u)};
- B.forEach((b,j)=>b.addEventListener('click',()=>{tocco=true;va(j,1300)}));s.querySelectorAll('.tq').forEach(z=>z.addEventListener('click',()=>{tocco=true;va(k+1,1300)}));
+ B.forEach((b,j)=>{b.addEventListener('click',()=>{tocco=true;va(j,1000)});sopra(b,()=>{tocco=true;va(j,1000)})});s.querySelectorAll('.tq').forEach(z=>z.addEventListener('click',()=>{tocco=true;va(k+1,1000)}));
+ // le immagini si scaricano prima che la sezione arrivi in vista: al tocco sono gia' pronte
+ new IntersectionObserver((e,o)=>{if(e[e.length-1].isIntersecting){o.disconnect();Q.forEach(([I])=>I.forEach(m=>m.loading='eager'))}},{rootMargin:'1200px'}).observe(s);
  new IntersectionObserver(e=>vista=e[e.length-1].isIntersecting,{threshold:.35}).observe(s.querySelector('.tq'));if(calmo)return;
  let q=0;const t=setInterval(()=>{if(!s.isConnected||tocco){clearInterval(t);return}if(!vista||document.hidden||corre){q=0;return}if(++q>=(n>3?4:5)){q=0;va(k+1)}},500)});
 // Sit-Stand: dalle tavole tecniche ai render nelle due finiture; sotto, il dettaglio cambia insieme
