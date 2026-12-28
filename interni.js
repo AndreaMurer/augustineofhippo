@@ -6,14 +6,14 @@ it:{T:[['Dal disegno al colore','Una villetta a Torino con la facciata da rifare
 ['Grigio e pesca','In cucina i mobili sono grigio scuro e i muri color pesca. Una vetrata scorrevole la separa dal soggiorno.'],
 ['Foglie alle pareti','In bagno grandi foglie disegnate vestono le pareti. Il resto è semplice: legno, bianco, vetro.'],
 ['Sotto il tetto','In mansarda travi e tavole sono dipinte di chiaro. Lo spazio resta aperto: il letto, la scrivania, un bagno illuminato dallo specchio.']],
-f:['Linea','Colore'],a:'Prospetto della facciata',r:'Quanto si vede della facciata nuova',c:'Facciata: progetto arch. Maria Vittoria Braga Crotti di Costigliole, direzione lavori arch. Luigi Zenatti.'},
+f:['Linea','Colore'],a:'Prospetto della facciata',r:'Quanto si vede della facciata nuova'},
 en:{T:[['From drawing to colour','A small house in Turin with a façade to restore. The colours are chosen on the drawing, one for each part: walls, mouldings, balcony, friezes and ironwork.'],
 ['Before and after','Drag: the same façade, before and after the works.'],
 ['The floating staircase','Inside, a timber staircase climbs from the living room to the attic. The steps come straight out of the wall, with no visible structure.'],
 ['Grey and peach','In the kitchen the units are dark grey and the walls peach. A sliding glass wall separates it from the living room.'],
 ['Leaves on the walls','In the bathroom, large drawn leaves dress the walls. The rest is simple: timber, white, glass.'],
 ['Under the roof','In the attic, beams and boards are painted in a pale colour. The space stays open: the bed, the desk, a bathroom lit by its mirror.']],
-f:['Line','Colour'],a:'Elevation of the façade',r:'How much of the new façade is shown',c:'Façade: design by architect Maria Vittoria Braga Crotti di Costigliole, site supervision by architect Luigi Zenatti.'}};
+f:['Line','Colour'],a:'Elevation of the façade',r:'How much of the new façade is shown'}};
 const tcy=([h,x])=>`<div class="cy"><p><b class="ho">${h}</b>${x}</p></div>`;
 const scalaPag=(p,im,ti='')=>{const c=SCALA[L],t=c.T.map(tcy),n=k=>`img/la-scala-sospesa-${k}.jpg?v=9d17c9`,F=(k,q='sx-g')=>`<div class="${q}">${im('la-scala-sospesa-'+k)}</div>`;
  return `<div class="sos sa1">${fasi(c.f,['l','c'].map((k,j)=>`<img class="nz" src="${n(k)}" width="1700" height="1546" alt="${c.a}, ${c.f[j].toLowerCase()}">`),'fil','1700/1546')}${ti?`<div class="cy">${ti}</div>`:''}${t[0]}</div>
@@ -24,7 +24,7 @@ const scalaPag=(p,im,ti='')=>{const c=SCALA[L],t=c.T.map(tcy),n=k=>`img/la-scala
 <div class="sos sl2">${F(5,'d10')}</div>
 <div class="sos sa1">${F(6)}${t[4]}</div>
 <div class="sos sb1">${t[5]}${F(8)}</div>
-<div class="sos sd1">${F(11,'d4')}${F(9,'d8')}</div><p class="no2 cre">${c.c}</p>`};
+<div class="sos sd1">${F(11,'d4')}${F(9,'d8')}</div>`};
 const COLORI={
 it:{T:[['Ogni stanza ha il suo colore','Un appartamento a Torino, con i pavimenti e le porte di una volta. Il colore fa il resto: sale lungo i muri, si ferma a metà, cambia da una stanza all’altra.'],
 ['Blu','L’ingresso è un corridoio blu. Sul fondo il muro diventa viola e il pavimento a ottagoni accompagna fino alle altre stanze.'],

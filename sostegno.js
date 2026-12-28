@@ -6,14 +6,14 @@ it:{T:[['Dal lavoro alla casa','A Torino, in via Sostegno, un edificio produttiv
 ['Un tetto da abitare','Sul tetto ogni terrazza ha la sua pergola. Siepi e schermature la separano da quella accanto.'],
 ['Il lato dei giardini','Sull’altro lato si aprono i giardini privati. Al centro la scala e l’ascensore, chiuso nel vetro, portano a tutti i piani.']],
 g:['Giorno','Notte'],p:['Interrato','Piano terra','Primo piano','Copertura'],m:['Legno','Intonaco','Serramenti','Pavimentazioni','Verde'],mt:'Cinque materiali',
-c:'Progetto di fattibilità, 2026. Arch. Anna Luisi, arch. Maria Vittoria Braga Crotti di Costigliole.',a:['La facciata sulla strada','Il lato dei giardini','Pianta']},
+c:'Progetto di fattibilità, 2026.',a:['La facciata sulla strada','Il lato dei giardini','Pianta']},
 en:{T:[['From work to home','In via Sostegno, Turin, an industrial building becomes a contemporary residential complex. It is a conversion: it starts from what is already there and changes the life inside it.'],
 ['A façade that grows','The new façade speaks to the city around it. It does so with natural materials, timber screens and climbing plants: light comes in filtered, and the front changes with the seasons.'],
 ['From the bottom up','Below ground there are the cars and the cellars. On the ground floor there are four homes, each with its own garden. On the first floor there are four more, with an internal staircase leading to a private roof terrace.'],
 ['A roof to live on','On the roof, every terrace has its own pergola. Hedges and screens separate it from the next one.'],
 ['The garden side','On the other side, the private gardens open up. In the middle, the staircase and the glass lift reach every floor.']],
 g:['Day','Night'],p:['Basement','Ground floor','First floor','Roof'],m:['Timber','Plaster','Window frames','Paving','Greenery'],mt:'Five materials',
-c:'Feasibility study, 2026. Architects Anna Luisi and Maria Vittoria Braga Crotti di Costigliole.',a:['The street front','The garden side','Plan']}};
+c:'Feasibility study, 2026.',a:['The street front','The garden side','Plan']}};
 const fasi=(N,C,cl,ra)=>`<div class="fas ${cl}"><div class="faq" style="aspect-ratio:${ra}">${C.map(c=>`<div class="ly">${c}</div>`).join('')}<i></i></div><div class="cvb">${N.map((n,k)=>`<button type="button" aria-pressed="${!k}">${n}</button>`).join('')}</div></div>`;
 const sostegno=(p,im,ti='')=>{const c=SOST[L],t=c.T.map(([h,x])=>`<div class="cy"><p><b class="ho">${h}</b>${x}</p></div>`),n=k=>`img/via-sostegno-${k}.jpg?v=9d17c9`,G=(a,b,h,w)=>fasi(c.g,[a,b].map((k,j)=>`<img class="nz" src="${n(k)}" width="${w}" height="${h}" alt="${c.a[a>2?1:0]}, ${c.g[j].toLowerCase()}">`),'',w+'/'+h);
  return `<div class="sos sa1">${G(1,2,568,1114)}${ti?`<div class="cy">${ti}</div>`:''}${t[0]}</div>
