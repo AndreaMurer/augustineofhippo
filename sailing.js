@@ -7,7 +7,7 @@ const sailing=(p,im,ti='')=>{const c=SAIL[L],t=TESTI[p[0]],I=(n,w,h,k)=>`<img cl
 <section class="spu"><h3>${c.h}</h3>${I('jeep',1515,933,0)}${I('orologio',209,326,1)}${I('radio',923,836,2)}<p lang="en"><span>recognizable aesthetic/</span><span>metabolized design</span><span>timeless/contemporary/</span><span>durable shapes</span></p>${I('leica',1551,748,3)}${I('cassa',994,771,4)}</section>
 <div class="sai2">${F(2)}</div>
 <section class="caf" data-esp><div class="cam" role="img" aria-label="${c.al}">${[0,1,2].map(n=>`<img class="nz" src="img/sailing-m${n}.jpg" width="900" height="1260" alt="" style="opacity:${+!n}">`).join('')}<svg viewBox="0 0 900 1260" aria-hidden="true"><defs>${TAZZE.map((z,k)=>`<clipPath id="bo${k}"><path d="M0 0H900V${z.b[1]}H${z.b[0]+z.b[2]}A${z.b[2]} ${z.b[3]} 0 0 1 ${z.b[0]-z.b[2]} ${z.b[1]}H0Z"/></clipPath>`).join('')}</defs><circle class="ta" r="27"/><path class="co"/><g class="gc"><path class="gi"/></g><ellipse class="li"/></svg></div><div class="caz"><h3>${c.c}</h3><div class="cvb">${c.b.map((n,k)=>`<button type="button" aria-pressed="false" data-z="${k}">${n}</button>`).join('')}</div></div></section>
-<div class="sai3">${F(3)}${F(4)}</div>`};
+<div class="sai3 uno">${F(4)}</div>`};
 const cafAvvia=R=>R.querySelectorAll('[data-esp]').forEach(s=>{const $s=q=>s.querySelector(q),M=[...s.querySelectorAll('.cam img')],B=[...s.querySelectorAll('button')],ta=$s('.ta'),co=$s('.co'),gi=$s('.gi'),li=$s('.li'),gc=$s('.gc'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,liscio=q=>{q=Math.min(1,Math.max(0,q));return q*q*(3-2*q)};
  const XB=286.5,YB=737;let vista=false,k=0,T=0,prima=0,giro=0;
  // q: quanto e' pieno (0-1); a,z: inizio e fine del filo di caffe'; op: visibilita'
