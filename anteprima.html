@@ -260,16 +260,20 @@ a.mk,dialog .t a.mk,.cy p a.mk{color:inherit;margin:0;text-decoration:underline;
 @media(min-width:900px){
 :root{--f1:17px;--f2:clamp(19px,1.21vw,23px);--f3:clamp(23px,1.58vw,30px);--f4:clamp(29px,2.1vw,40px);--f5:clamp(38px,2.84vw,54px);--sa:clamp(18px,1.26vw,24px);--sg:clamp(72px,7.6vw,146px)}
 /* home */
-header~main .hero .su .ci h1{font-size:var(--f5)!important;line-height:1.08}
-html[lang] main>.hero .fr{font-size:var(--f3)!important;line-height:1.2;padding-top:calc(var(--sa)*1.5)!important}
+/* apertura: la composizione gia' approvata, ridotta tutta insieme; la frase riempie la riga finche' ci sta, poi va a capo per senso */
+header~main .hero .su .ci h1{font-size:var(--f5)!important;line-height:1.08;text-wrap:wrap!important}
+.hero .su .ci h1 span{display:inline!important}.hero .su .ci h1 span:last-child{display:block!important}
+html[lang] main>.hero .fr{font-size:var(--f3)!important;line-height:1.12}
 .hero .su .au{font-size:var(--f1)!important}
-.hero .su{grid-template-columns:8fr 4fr}
-.hero .su img{width:min(100%,29vw)!important;justify-self:end;margin-bottom:-2.3%!important}
+.hero .su{grid-template-columns:minmax(0,1fr) auto!important}
+.hero .su img{width:26.5vw!important;max-width:none!important;justify-self:end;margin-right:5.6vw!important}
+html main>.hero{min-height:calc(100svh - 62px)!important}
+html main>.hero .su{flex:1 0 auto!important}html main>.hero::after{content:"";display:block;flex:1.5 0 0!important}
 main .tz,footer .tz{font-size:var(--f4)!important}
 main .gg{font-size:var(--f3)!important;line-height:1.25;max-width:27em}#why .gg,#who .gg{max-width:none}
 #lavori .pr h3,#lavori .cs,.pj h4{font-size:var(--f3)!important}
 /* home: titoli nel primo terzo, testi tutti sullo stesso asse */
-html main>.hero .fr{padding-left:calc((100% - var(--g))/3 + var(--g))!important}
+
 #who,#why,#how,#clients,#lavori{display:grid;grid-template-columns:4fr 8fr;column-gap:var(--g);align-items:start}
 main>section>.tz{grid-column:1;line-height:1.05}
 #who>.ab,#why>.gg,#why>.pi,#how>.gg,#how>.pi,#clients>.cl,#lavori>.gg{grid-column:2}
@@ -281,7 +285,7 @@ main .gg{margin-top:.12em!important}
 main .pi>summary,#lavori .csd>summary{font-size:var(--f1)!important}
 #clients{padding-bottom:var(--sg)!important}
 .st .cl{font-size:var(--f2)!important;line-height:1.65!important;margin-top:.2em}
-html .ab{grid-template-columns:minmax(0,1fr) 272px!important}html .ab>.wh{grid-column:1!important}html .ab>.sl{grid-column:2!important}
+html .ab{grid-template-columns:minmax(0,1fr) 272px!important}html .ab>.wh{grid-column:1!important;padding-right:0!important}html .ab>.sl{grid-column:2!important}
 /* contatti: la frase chiude il sito con la stessa voce con cui si apre */
 footer{display:grid!important;grid-template-columns:4fr 8fr;column-gap:var(--g)}
 footer>.tz{align-self:start;padding:0!important;grid-column:1;grid-row:1;line-height:1.05;margin:0!important}
