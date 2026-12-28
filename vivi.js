@@ -2,7 +2,7 @@
 const VIVI=(()=>{const N='#111',cl=x=>Math.min(1,Math.max(0,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},mi=(a,b,k)=>a+(b-a)*k,seg=(p,a,b)=>sm((p-a)/(b-a)),rim=x=>{x=cl(x);return x<=0?0:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
 const F=(c,d,f,s=N,w=2)=>{const q=typeof d==='string'?new Path2D(d):d;if(f){c.fillStyle=f;c.fill(q)}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke(q)}};
 const giro=(c,f)=>{c.save();f();c.restore()};
-const cavo=(c,d,w,a,b,sp=9)=>{const q=typeof d==='string'?new Path2D(d):d;c.lineCap='butt';c.strokeStyle=N;c.lineWidth=w+3.4;c.stroke(q);c.strokeStyle=a;c.lineWidth=w;c.stroke(q);c.setLineDash([2.4,sp]);c.strokeStyle=b;c.lineWidth=w*.55;c.stroke(q);c.setLineDash([])};
+const cavo=(c,d,w,a,b,sp=9)=>{const q=typeof d==='string'?new Path2D(d):d;c.lineCap='butt';c.strokeStyle=N;c.lineWidth=w+3.4;c.stroke(q);c.strokeStyle=a;c.lineWidth=w;c.stroke(q);};
 // ---------- mare, kiter e vela: a = quanta potenza ha la vela, via = la vela si stacca e se ne va
 const mare=(c,a,via,t,col)=>{const L=262;giro(c,()=>{c.beginPath();c.rect(0,0,1280,330);c.clip();
  let ACQUA=()=>{c.fillStyle='#e8f1f4';c.fillRect(0,L,1280,80);const v=mi(12,150,a);for(let r=0;r<4;r++){const y=L+r*17,q=new Path2D();for(let x=-60;x<=1340;x+=8){const h=Math.sin((x+t*v*(1-r*.12))*.021+r*1.9)*(2.2+r*.8);x===-60?q.moveTo(x,y+h):q.lineTo(x,y+h)}F(c,q,null,r?'#9fb7c0':N,r?1.3:2)}};
@@ -20,29 +20,29 @@ const mare=(c,a,via,t,col)=>{const L=262;giro(c,()=>{c.beginPath();c.rect(0,0,12
  if(a>.05)for(let k=0;k<16;k++){const q=(t*1.4+k/16)%1,x=226-q*150-k%3*8,y=L-Math.sin(q*3.1)*(16+k%5*9)*a;c.beginPath();c.arc(x,y,2.6*(1-q)*a+.6,0,7);c.fillStyle='#fff';c.fill();c.strokeStyle=N;c.lineWidth=1.1;c.stroke()}
 })};
 // ---------- Jelly Fish in sezione: i profili sono quelli del disegno originale
-const CORPO='M60 14C72 52 132 112 193 142Q205 143 205 132V86H366L380 71H818V56H214Q205 56 205 47V14Z',MANO='M260 97V146Q262 157 276 159Q325 165 364 157L372 152C410 118 446 105 490 104L858 92C912 90 924 118 962 204Q980 232 998 208L1041 150V136H975C940 116 916 74 872 73H475L425 72C414 92 412 113 392 114H335V122Q334 146 306 146H290Q274 145 274 128V99Z',SPOLA='M262 14C256 34 270 50 304 50C322 50 322 33 338 33H378C398 33 396 51 416 51H826C878 52 908 66 935 86V28H921V14Z',TAPPO='M993 130C1022 112 1044 70 1050 26V14H1012V28H993Z',VERDE='#86c940',NERO='#23262b',MEDIO='#4a4f57';
+const CORDA='#e3262e',CORPO='M60 14C72 52 132 112 193 142Q205 143 205 132V86H366L380 71H818V56H214Q205 56 205 47V14Z',MANO='M260 97V146Q262 157 276 159C318 162 344 162 362 156C404 142 414 106 490 104L858 92C912 90 924 118 962 204Q980 232 998 208L1041 150V136H975C940 116 916 74 872 73H475L425 72C414 92 412 113 392 114H335V122Q334 146 306 146H290Q274 145 274 128V99Z',SPOLA='M262 14C256 34 270 50 304 50C322 50 322 33 338 33H378C398 33 396 51 416 51H826C878 52 908 66 935 86V28H921V14Z',TAPPO='M993 130C1022 112 1044 70 1050 26V14H1012V28H993Z',VERDE='#86c940',NERO='#23262b',MEDIO='#4a4f57';
 const jelly=(c,p,t)=>{c.lineJoin=c.lineCap='round';// come nel video originale: chiusa, la manopola tocca la testa; scorre di 75 e i perni escono solo quando il loro bordo trova la cavita'
  const s=-51+75*seg(p,.03,.42),cx=Math.min(19,Math.max(0,4+s)),pe=(19-Math.sqrt(361-cx*cx))+9*sm((s-14)/9),d=-8+8*sm(pe/19)+Math.pow(cl((p-.36)/.5),1.7)*1150,a=1-seg(p,.42,.86);mare(c,a,0,t,VERDE);
  giro(c,()=>{c.translate(60,566);c.scale(.92,.92);c.beginPath();c.rect(-80,-240,1420,480);c.clip();
   // dentro: ombra scura della cavita'
   F(c,`M205 -60H${1040+s}V60H205Z`,'#f1f1ef',null);
-  cavo(c,`M-80 0H${Math.min(812+d,1420)}`,15,'#f2a6bd','#c2577a');
+  giro(c,()=>{const f=Math.min(812+d,1420);F(c,`M-90 -8H${f-34}Q${f-8} -7 ${f} 0Q${f-8} 7 ${f-34} 8H-90Z`,CORDA)});
   const due=f=>{giro(c,()=>{c.scale(1,-1);f(1)});giro(c,()=>f(0))};
-  giro(c,()=>{c.translate(d,0);cavo(c,'M1118 20C1190 34 1260 58 1420 96',15,'#f2a6bd','#c2577a');due(()=>{F(c,SPOLA,MEDIO);F(c,TAPPO,MEDIO)});F(c,'M822 0L866 44L918 0L866 -44Z','#fff');cavo(c,'M1036 0H1420',34,'#cfe3f5','#3b6fa5',7);F(c,'M930 -8H1036V8H930Q920 0 930 -8Z','#fff');F(c,'M952 -60H974V44H952Z','#fff');F(c,'M942 -62H984V-46H942ZM944 46H982V62H944Z','#fff');cavo(c,'M818 0H812',15,'#f2a6bd','#c2577a')});
-  due(()=>F(c,CORPO,NERO));due(()=>giro(c,()=>{c.translate(s,0);F(c,MANO,VERDE);for(let x=0;x<6;x++)F(c,`M${394+x*14} 72a4.5 4.5 0 0 0 9 0Z`,N,null)}));
-  for(const g of[-1,1])giro(c,()=>{c.translate(331,g*(73+pe));F(c,'M-19 -22a19 19 0 0 1 38 0V22a19 19 0 0 1 -38 0Z','#ffee00');F(c,'M0 -20V20',null,N,5)});
-  F(c,new Path2D('M145 58a35 35 0 1 0 .1 0Z'),'#fff');F(c,new Path2D('M145 80a13 13 0 1 0 .1 0Z'),NERO);
+  giro(c,()=>{c.translate(d,0);cavo(c,'M1118 20C1190 34 1260 58 1420 96',13,CORDA);due(()=>{F(c,SPOLA,MEDIO);F(c,TAPPO,MEDIO)});F(c,'M822 0L866 44L918 0L866 -44Z','#e4e4e1');cavo(c,'M1036 0H1420',32,'#2f6db3');F(c,'M930 -8H1036V8H930Q920 0 930 -8Z','#fff');F(c,'M953 -48H973V60H953Z','#fff');for(let y=14;y<58;y+=5)F(c,`M953 ${y+2}L973 ${y-2}`,null,N,1);F(c,'M941 -60Q941 -64 946 -64H980Q985 -64 985 -60V-46H941ZM955 -64V-46M971 -64V-46','#fff',N,1.7);F(c,'M943 42H983V56H943ZM955 42V56M971 42V56','#fff',N,1.7)});
+  due(()=>F(c,CORPO,NERO));due(()=>giro(c,()=>{c.translate(s,0);F(c,MANO,VERDE);for(let x=0;x<6;x++)F(c,`M${395+x*14} 72a3.7 3.7 0 1 0 7.4 0a3.7 3.7 0 1 0 -7.4 0Z`,'#fff',N,1.3)}));
+  for(const g of[-1,1])giro(c,()=>{c.translate(331,g*(73+pe));c.scale(1,g);const K=new Path2D('M-18 -22a18 18 0 0 1 36 0V22a18 18 0 0 1 -36 0Z');F(c,K,'#ffee00',null);giro(c,()=>{c.clip(K);c.fillStyle='#e2cf00';c.fillRect(8,-44,12,90);c.fillStyle='#fff9a6';c.fillRect(-13,-44,5,90)});F(c,K,null,N,2);F(c,'M-2.6 41V-12a2.6 2.6 0 0 1 5.2 0V41Z','#fff',N,1.4);F(c,'M-23 17H-2.6M2.6 17H23M-23 17Q-25 19.5 -23 22H-2.6M2.6 22H23Q25 19.5 23 17','#ffee00',N,1.6)});
+  giro(c,()=>{c.scale(1,-1);const q=new Path2D(CORPO);c.scale(1,-1);const T=new Path2D();T.addPath(q,new DOMMatrix([1,0,0,-1,0,0]));giro(c,()=>{const m=new Path2D();m.addPath(new Path2D(CORPO));c.clip(m);F(c,new Path2D('M145 62a31 31 0 1 0 .1 0Z'),'#fff');F(c,new Path2D('M145 79a14 14 0 1 0 .1 0Z'),NERO)});c.beginPath();c.rect(0,0,203,160);c.clip();F(c,new Path2D(CORPO),null,N,2)});F(c,'M-60 0H1400',null,'rgba(0,0,0,0)',1);
   // freccia: dove si spinge
   const o=1-seg(p,.02,.2);if(o>0)giro(c,()=>{c.globalAlpha=o;const u=Math.sin(t*3)*9;F(c,`M${560+u} -152H${690+u}M${664+u} -174L${690+u} -152L${664+u} -130`,null,N,6)})})};
 // ---------- Shrimp: i due ganci restano uniti finche' il manicotto li copre
 const ARA='#ff4a1c',shrimp=(c,p,t)=>{c.lineJoin=c.lineCap='round';const s=280*seg(p,.03,.4),ap=sm((p-.42)/.13),z=Math.pow(cl((p-.54)/.4),1.7),v=z*1200,a=1-seg(p,.54,.86);mare(c,a,Math.pow(cl((p-.54)/.42),1.5),t,ARA);
  giro(c,()=>{c.translate(40,560);c.beginPath();c.rect(-60,-220,1320,440);c.clip();
-  cavo(c,'M-60 52C20 52 90 6 190 0',17,'#d9b3c4','#8d4563');
+  cavo(c,'M-60 52C20 52 90 6 190 0',17,CORDA);
   // vano del manicotto
   giro(c,()=>{c.translate(v,-z*60);F(c,`M${384+s} -50H${700+s}V50H${384+s}Z`,'#f1f1ef',null)});
   // gancio fisso: il dente in punta scende nella sede dell'altro
   F(c,'M186 -16C200 -58 290 -84 372 -84H384V-46H512Q532 -46 532 -26V20H474L460 -20H424V34Q424 46 412 46H384V84H372C290 84 200 58 186 16Z',NERO);F(c,'M300 -9a9 9 0 1 0 .1 0Z','#fff',N,1.6);
-  giro(c,()=>{c.translate(v+ap*10,-z*60);cavo(c,'M650 0H1180C1240 0 1300 -8 1420 -30',17,'#d9b3c4','#8d4563');
+  giro(c,()=>{c.translate(v+ap*10,-z*60);cavo(c,'M650 0H1180C1240 0 1300 -8 1420 -30',17,CORDA);
    // gancio mobile: ruota verso il basso e il dente scivola fuori
    giro(c,()=>{c.translate(664,0);c.rotate(-.27*ap);c.translate(-664,0);F(c,'M429 -4Q429 -15 440 -15H459L473 25H537V-46H652Q664 -46 664 -34V34Q664 46 652 46H449Q429 46 429 26Z',MEDIO);for(let k=0;k<4;k++)for(const g of[-1,1])F(c,`M${590+k*17} ${g*46}a5 5 0 0 ${g<0?1:0} 10 0Z`,N,N,1.5);F(c,'M582 -46V46',null,N,1.6)});
    // manicotto in sezione
