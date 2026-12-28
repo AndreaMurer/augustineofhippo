@@ -5,8 +5,8 @@ const ALTO=on=>`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="tru
 const tuboAvvia=R=>setTimeout(()=>R.querySelectorAll('[data-yt]').forEach(b=>{if(b.querySelector('.mus'))return;const id=b.dataset.yt,H='https://www.youtube-nocookie.com',v=b.querySelector('video'),m=document.createElement('button'),it=L==='it';let f=null,t1=0,t2=0,t3=0,visto=false;
  m.type='button';m.className='mus';const segna=on=>{m.innerHTML=ALTO(on);m.setAttribute('aria-pressed',on);m.setAttribute('aria-label',on?(it?'Spegni il suono':'Turn sound off'):(it?'Accendi il suono':'Turn sound on'))};segna(false);(b.querySelector('.cvb')||b).append(m);
  const di=(func,args=[])=>f&&f.contentWindow&&f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),H);
- const via=()=>{clearInterval(t1);clearTimeout(t2);clearTimeout(t3);removeEventListener('message',senti);if(f)f.remove();f=null;visto=false;b.classList.remove('va','at');segna(false);if(v.isConnected&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{})};
- const mostra=()=>{if(visto||!f)return;visto=true;clearTimeout(t2);v.pause();b.classList.remove('at');b.classList.add('va')};
+ const via=()=>{clearInterval(t1);clearTimeout(t2);clearTimeout(t3);removeEventListener('message',senti);if(f)f.remove();f=null;visto=false;b.classList.remove('va','at');segna(false);delete v.dataset.fermo;if(v.isConnected&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{})};
+ const mostra=()=>{if(visto||!f)return;visto=true;clearTimeout(t2);v.dataset.fermo=1;v.pause();b.classList.remove('at');b.classList.add('va')};
  // video bloccato in quel paese: il pulsante sparisce e resta il filmato del sito
  const no=()=>{via();m.remove()};
  const senti=e=>{if(!f||!f.isConnected){removeEventListener('message',senti);return}if(e.source!==f.contentWindow||e.origin!==H)return;let q;try{q=JSON.parse(e.data)}catch(_){return}
@@ -15,5 +15,6 @@ const tuboAvvia=R=>setTimeout(()=>R.querySelectorAll('[data-yt]').forEach(b=>{if
  m.addEventListener('click',()=>{if(f)return via();segna(true);b.classList.add('at');f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title='Video: '+(v.getAttribute('aria-label')||'');
   f.src=`${H}/embed/${id}?enablejsapi=1&autoplay=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&hl=${L}&origin=${encodeURIComponent(location.origin)}`;addEventListener('message',senti);
   f.addEventListener('load',()=>{let n=0;t1=setInterval(()=>{if(!f||n++>24)return clearInterval(t1);f.contentWindow.postMessage(JSON.stringify({event:'listening',id}),H);di('addEventListener',['onError']);di('addEventListener',['onStateChange'])},250);t3=setTimeout(()=>{if(!visto)di('playVideo')},900);
-   // iPhone vuole un tocco sul lettore: dopo poco lo si mostra comunque
-   t2=setTimeout(mostra,3500)});b.append(f)})}),0);
+   // iPhone vuole un tocco sul lettore, quindi li' lo si mostra comunque; altrove si vede solo quando suona davvero, se no si rinuncia
+   t2=matchMedia('(pointer:coarse)').matches?setTimeout(mostra,3500):setTimeout(()=>{if(!visto)via()},15000)});b.append(f)});
+ b.querySelectorAll('.cvb button:not(.mus)').forEach(q=>q.addEventListener('click',()=>{if(f)via()}))}),0);
