@@ -35,18 +35,27 @@ const jelly=(c,p,t)=>{c.lineJoin=c.lineCap='round';// come nel video originale: 
   // freccia: dove si spinge
   const o=1-seg(p,.02,.2);if(o>0)giro(c,()=>{c.globalAlpha=o;const u=Math.sin(t*3)*9;F(c,`M${560+u} -152H${690+u}M${664+u} -174L${690+u} -152L${664+u} -130`,null,N,6)})})};
 // ---------- Shrimp: i due ganci restano uniti finche' il manicotto li copre
-const ARA='#ff4a1c',shrimp=(c,p,t)=>{c.lineJoin=c.lineCap='round';const s=280*seg(p,.03,.4),ap=sm((p-.42)/.13),z=Math.pow(cl((p-.54)/.4),1.7),v=z*1200,a=1-seg(p,.54,.86);mare(c,a,Math.pow(cl((p-.54)/.42),1.5),t,ARA);
+const ARA='#ff4a1c',
+ // profili presi dalle tavole: due denti per gancio, tubo interno nero, quattro anelli
+ TESTA='M186 -20C204 -60 286 -84 372 -84H380Q386 -84 386 -78V-46H524Q534 -46 534 -36V5Q534 15 524 15H504Q494 15 494 5V-12Q494 -19 487 -19H453Q446 -19 446 -12V36Q446 46 436 46H418Q408 46 408 36V-12Q408 -19 401 -19H393Q386 -19 386 -12V78Q386 84 380 84H372C286 84 204 60 186 20Z',
+ GANCIO='M450 -5Q450 -15 460 -15H480Q490 -15 490 -5V12Q490 19 497 19H531Q538 19 538 12V-36Q538 -46 548 -46H566Q576 -46 576 -36V12Q576 19 583 19H591Q598 19 598 12V-38Q598 -46 606 -46H682Q692 -46 692 -36V36Q692 46 682 46H460Q450 46 450 36Z',
+ GUSCIO='M390 56V78Q390 84 396 84H700C748 84 772 104 790 152Q800 184 819 172C858 134 884 84 892 36V34H872V56Z',TUBO='M390 50H706V13H894V34H872V56H390Z',
+ shrimp=(c,p,t)=>{c.lineJoin=c.lineCap='round';const s=334*seg(p,.03,.4),ap=sm((p-.42)/.13),z=Math.pow(cl((p-.56)/.4),1.7),v=z*1200,a=1-seg(p,.54,.86),gy=66*ap*(1-sm((v-90)/220)),gr=-.07*ap*(1-sm((v-90)/220));mare(c,a,Math.pow(cl((p-.54)/.42),1.5),t,ARA);
+ // due mezzitoni, uno chiaro in alto e uno scuro in basso, dentro la sagoma
+ const pezzo=(d,f,ch,sc)=>{const q=new Path2D(d);F(c,q,f,null);giro(c,()=>{c.clip(q);c.fillStyle=ch;c.fillRect(150,-34,760,7);c.fillStyle=sc;c.fillRect(150,30,760,60)});F(c,q,null,N,2)};
  giro(c,()=>{c.translate(40,560);c.beginPath();c.rect(-60,-220,1320,440);c.clip();
-  cavo(c,'M-60 52C20 52 90 6 190 0',17,CORDA);
-  // vano del manicotto
-  giro(c,()=>{c.translate(v,-z*60);F(c,`M${384+s} -50H${700+s}V50H${384+s}Z`,'#f1f1ef',null)});
-  // gancio fisso: il dente in punta scende nella sede dell'altro
-  F(c,'M186 -16C200 -58 290 -84 372 -84H384V-46H512Q532 -46 532 -26V20H474L460 -20H424V34Q424 46 412 46H384V84H372C290 84 200 58 186 16Z',NERO);F(c,'M300 -9a9 9 0 1 0 .1 0Z','#fff',N,1.6);
-  giro(c,()=>{c.translate(v+ap*10,-z*60);cavo(c,'M650 0H1180C1240 0 1300 -8 1420 -30',17,CORDA);
-   // gancio mobile: ruota verso il basso e il dente scivola fuori
-   giro(c,()=>{c.translate(664,0);c.rotate(-.27*ap);c.translate(-664,0);F(c,'M429 -4Q429 -15 440 -15H459L473 25H537V-46H652Q664 -46 664 -34V34Q664 46 652 46H449Q429 46 429 26Z',MEDIO);for(let k=0;k<4;k++)for(const g of[-1,1])F(c,`M${590+k*17} ${g*46}a5 5 0 0 ${g<0?1:0} 10 0Z`,N,N,1.5);F(c,'M582 -46V46',null,N,1.6)});
-   // manicotto in sezione
-   giro(c,()=>{c.translate(s-ap*10,0);for(const g of[1,-1])giro(c,()=>{c.scale(1,g);F(c,'M384 51V84H700C760 86 776 120 800 164Q816 186 838 166C876 120 892 62 892 13H700V51Z',ARA)})})});
+  // interno del manicotto
+  giro(c,()=>{c.translate(v+s,0);F(c,'M390 -50H706V50H390Z','#e9e9e6',null);F(c,'M706 -13H894V13H706Z','#e9e9e6',null)});
+  // lato fermo: cima, ogiva, due denti verso il basso
+  pezzo(TESTA,NERO,'#3d434c','#1a1d21');F(c,'M184 -12H300Q312 -12 312 0Q312 12 300 12H184Z','#e9e9e6',N,1.6);
+  F(c,'M-70 44C40 44 96 8 186 -8H286Q296 -8 296 0Q296 8 286 8H190C104 24 46 60 -70 60Z',CORDA,N,2);
+  F(c,'M330 -11a11 11 0 1 0 .1 0Z','#fff',N,1.8);F(c,'M330 -5a5 5 0 1 0 .1 0Z','#e9e9e6',N,1.2);
+  // lato della vela: cima, gancio giallo con quattro anelli
+  giro(c,()=>{c.translate(v,0);const x1=706+s,bo=Math.max(704,392+s),m1=Math.min(gy,33);cavo(c,`M684 ${gy}C${mi(684,bo,.55)} ${gy} ${mi(684,bo,.6)} ${m1} ${bo+10} ${m1}C${bo+110} ${m1} ${x1-170} 0 ${x1+6} 0H1180C1240 0 1300 -8 1420 -30`,14,CORDA);
+   giro(c,()=>{c.translate(692,gy);c.rotate(gr);c.translate(-692,0);pezzo(GANCIO,'#ffee00','#fff9a6','#e2cf00');F(c,'M692 -9H662Q652 -9 652 0Q652 9 662 9H692','#e9e9e6',N,1.6);F(c,'M700 -7H666Q659 -7 659 0Q659 7 666 7H700Z',CORDA,null);F(c,'M700 -7H666Q659 -7 659 0Q659 7 666 7H700',null,N,1.6);
+    for(let k=0;k<4;k++)F(c,`M${611+k*10.5} -50a3.6 3.6 0 0 1 7.2 0V50a3.6 3.6 0 0 1 -7.2 0Z`,NERO,N,1)});
+   // manicotto in sezione: guscio arancione, tubo e passacavo neri
+   giro(c,()=>{c.translate(s,0);for(const g of[1,-1])giro(c,()=>{c.scale(1,g);const q=new Path2D(GUSCIO);F(c,q,ARA,null);giro(c,()=>{c.clip(q);c.fillStyle=g>0?'#d93a10':'#ff7a52';c.fillRect(384,g>0?72:73,330,g>0?14:5)});F(c,q,null,N,2);F(c,TUBO,NERO,N,1.6)})})});
   const o=1-seg(p,.02,.2);if(o>0)giro(c,()=>{c.globalAlpha=o;const u=Math.sin(t*3)*9;F(c,`M${470+u} -118H${600+u}M${574+u} -140L${600+u} -118L${574+u} -96`,null,N,6)})})};
 // ---------- Ape Street Food: arriva, si apre, si serve
 const ROSSO='#c5161d',vaso=(c,x,y,k,f,s)=>giro(c,()=>{c.translate(x,y);c.scale(k,k);F(c,'M-14 -24H14V-15H-14ZM-12 -15C-12 -8 -20 -8 -20 2V18Q-20 24 -14 24H14Q20 24 20 18V2C20 -8 12 -8 12 -15Z',f,s,2)});
