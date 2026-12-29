@@ -493,6 +493,12 @@ html .ubt.ubt .tq{aspect-ratio:1694/905!important;--r:1694/905!important}@media(
 #d .pz{margin:clamp(70px,8vw,150px) 0 0;padding-top:clamp(26px,2.6vw,48px);position:relative}#d .pz::before{content:"";position:absolute;top:0;left:var(--p);right:var(--p);height:2px;background:#000}
 #d .pz.pu:first-of-type{margin-top:clamp(18px,2vw,36px)}#d .pz.pu>h2{font-size:var(--f4)!important}
 @media(max-width:899px){#d .pz.pu>h2{font-size:30px!important}}
+/* A-Z: colonne uguali, righe allineate */
+@media(min-width:761px){html #lavori .amb .az{display:grid;columns:auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:repeat(var(--r2),auto);column-gap:var(--g)}}
+@media(min-width:1200px){html #lavori .amb .az{grid-template-rows:repeat(var(--r4),auto)}}
+/* Product: l'ultima fila si chiude senza vuoti */
+@media(min-width:761px){html #lavori .mi:has(>a:nth-child(23):last-child)>a:nth-child(n+20){grid-column:span 3;margin-top:0;align-self:start}}
+@media(min-width:1200px) and (max-width:1780px){html #lavori .amb .az span{display:block;font-size:16px;letter-spacing:-.01em}}
 @media(min-width:900px){.szt h3{font-size:var(--f3)!important;line-height:1.12}.szt p{font-size:var(--f2)!important}
 html #d p.lu,html .cx p.lu,.apr button,.tx,.no,.st li,.cb,.tt{font-size:var(--f1)!important}
 .cvs{max-width:1600px;margin-inline:auto}.cvs.gv{max-width:none}.ob{max-width:1600px;margin-inline:auto}.tq{max-width:1600px}#d .t.ig p,#d .t.ig li{font-size:var(--f1)!important}}
@@ -554,7 +560,7 @@ let L='it'; // il sito parte sempre in italiano; l'inglese vale solo per la visi
 const br=p=>L==='en'?EN[p[0]]:p[3],sg=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),d=$('#d');
 const VOCI=EL.map(x=>[x[0],...x.slice(1,3),P.find(p=>p[0]===(x[3]||sg(x[2])))]).sort((a,b)=>(a[1]||a[2]).localeCompare(b[1]||b[2],'it')||a[2].localeCompare(b[2],'it')); // senza cliente conta il titolo
 const foto=g=>{const v=VOCI.filter(x=>x[0]===g),no=v.filter(x=>!x[3]);return `<div class="mi">${v.filter(x=>x[3]).map(([,c,n,z])=>`<a href="#${z[0]}"><img src="${mini(z[4][0])}" ${mini(z[4][0]).includes('fila')?'':`srcset="img/mini/${z[4][0]}.jpg?v=feb45a 1040w,img/${z[4][0]}.jpg?v=feb45a 1600w"`} sizes="(max-width:760px) 90vw,45vw" width="700" height="439" alt="" loading="lazy"><u>${c}</u> <span>${n}</span></a>`).join('')}</div>${no.length?`<ul>${no.map(([,c,n])=>`<li>${c} <span>${n}</span></li>`).join('')}</ul>`:''}`};
-const nomi=()=>`<ul class="az">${VOCI.map(([,c,n,z])=>`<li>${z?`<a href="#${z[0]}"><u>${c}</u> <span>${n}</span></a>`:`${c} <span>${n}</span>`}</li>`).join('')}</ul>`;
+const nomi=()=>`<ul class="az" style="--r4:${Math.ceil(VOCI.filter(v=>v[3]).length/4)};--r2:${Math.ceil(VOCI.filter(v=>v[3]).length/2)}">${VOCI.map(([,c,n,z])=>`<li>${z?`<a href="#${z[0]}"><u>${c}</u> <span>${n}</span></a>`:`${c} <span>${n}</span>`}</li>`).join('')}</ul>`;
 // Case study: si parte dalla spiegazione, divisa in righe affiancate alle foto; poi il filmato e le foto rimaste
 // Ridisegno: i render come tavole, una grande e poi coppie della stessa misura
 const ridi=(p,im,ti='')=>{const t=TESTI.ridisegno,g=n=>im('ridisegno-'+n);
