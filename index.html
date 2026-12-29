@@ -444,6 +444,8 @@ html dialog .cy p a.mk+a.mk{margin-left:0}
 @media(min-width:900px){html .obs .ob{width:calc(100% - var(--p)*2)!important;max-width:none!important;margin-left:var(--p)!important;margin-right:0!important}html .sai2.sai2{max-width:none}}
 @media(max-width:899px){html #d .ac:not(.aj) .cy.a0{padding-left:var(--p)!important}}
 @media(min-width:900px){html .ac:not(.aj)>.a1{grid-column:1/6;max-width:calc(760px + var(--p))}html .ac:not(.aj)>.a1 img{width:100%!important;max-width:760px!important;margin:0!important}html .ac:not(.aj)>.cy.a0{grid-column:6/13}html .ac:not(.aj)>.a2{grid-column:6/10;padding-right:0}}
+/* «Leggi tutto»: una volta aperto il testo la voce sparisce; resta aperto finché non si rientra nel sito */
+html main .pi:not(.csd)[open]>summary{display:none!important}
 @media(min-width:900px){.szt h3{font-size:var(--f3)!important;line-height:1.12}.szt p{font-size:var(--f2)!important}
 html #d p.lu,html .cx p.lu,.apr button,.tx,.no,.st li,.cb,.tt{font-size:var(--f1)!important}
 .cvs{max-width:1600px;margin-inline:auto}.cvs.gv{max-width:none}.ob{max-width:1600px;margin-inline:auto}.tq{max-width:1600px}#d .t.ig p,#d .t.ig li{font-size:var(--f1)!important}}
@@ -571,7 +573,7 @@ document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.close
 let daCasi=false;document.addEventListener('click',e=>{const q=e.target.closest('a[href^="#"]');if(q&&!q.closest('dialog'))daCasi=!!q.closest('#csd')},true);
 const chiudi=()=>{if(!daCasi&&VOCI.some(v=>v[3]&&'#'+v[3][0]===ora)){location.hash='#projects';return}const da=history.state&&history.state.da;if(da!=null)history.back();else{history.pushState({da:null},'',location.pathname+location.search);rotta()}};
 d.addEventListener('close',()=>{if(!d.open)libera(d)});d.addEventListener('cancel',e=>{e.preventDefault();chiudi()});addEventListener('hashchange',rotta);
-document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(q('#lg')){L=L==='it'?'en':'it';const z=scrollY;pagina();avviaFila();scrollTo({top:z,behavior:'instant'})}else if(q('[data-x]'))chiudi();else if(b=q('a[href^="#"]')){const m=$(b.hash);if(m){e.preventDefault();const k=m.closest('details');if(k)k.open=true;if(b.hash==='#lavori')$$('#lavori details').forEach(x=>x.open=false);m.scrollIntoView({behavior:'smooth'})}}});
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(q('#lg')){L=L==='it'?'en':'it';const z=scrollY,ap=[...document.querySelectorAll('main .pi:not(.csd)')].map(x=>x.open);pagina();document.querySelectorAll('main .pi:not(.csd)').forEach((x,k)=>x.open=!!ap[k]);avviaFila();scrollTo({top:z,behavior:'instant'})}else if(q('[data-x]'))chiudi();else if(b=q('a[href^="#"]')){const m=$(b.hash);if(m){e.preventDefault();const k=m.closest('details');if(k)k.open=true;if(b.hash==='#lavori')$$('#lavori details').forEach(x=>x.open=false);m.scrollIntoView({behavior:'smooth'})}}});
 // i filmati muti girano da soli: un clic li ferma e li fa ripartire
 document.addEventListener('click',e=>{const v=e.target.closest('video[loop]');if(v)v.paused?v.play().catch(()=>{}):v.pause()});
 document.addEventListener('click',e=>{const v=e.target.closest('video[controls]');if(v&&!v.readyState)setTimeout(()=>{if(v.paused)v.play().catch(()=>{})},60)});
