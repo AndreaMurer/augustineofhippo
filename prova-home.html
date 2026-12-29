@@ -466,6 +466,14 @@ html main>.hero .su{flex:none!important}
 @media(max-width:760px){#d .mdl{grid-template-columns:100%;gap:24px;margin-bottom:24px}#d .mdl .m1{width:72%!important;margin:0}#d .mdl .m2{order:-1;width:86%!important;margin-left:14%}}
 #d.dc .ba2 a{visibility:hidden}
 
+/* Who, Why, How: testo piu' grande, due livelli ben distinti */
+@media(min-width:900px){html{--tl:clamp(27px,1.95vw,38px);--tp:clamp(18px,1.2vw,24px)}
+html body main .st#who .gg,html body main #lavori .gg.gg,html body main .st#why .gg,html body main .st#how .gg{font-size:var(--tl)!important}
+html body main .st#who .tx.tx,html body main .st#who .mta.mta,html body main .st#why .no.no p,html body main .st#how .tx.tx,html body main .st#how li.li,html body main .st#how ul li{font-size:var(--tp)!important;line-height:1.45!important}
+html body main .st#how ul li b{font-size:calc(var(--tp)*1.12)!important}html body main .st#how h3{font-size:calc(var(--tp)*1.25)!important}
+html body main .st#who .wh{max-width:none!important}html body main .st#who .gd{column-gap:clamp(40px,5vw,110px)!important}
+html body main .st#who .pi,html body main .st#why .pi,html body main .st#how .pi{margin-top:clamp(18px,1.6vw,32px)!important}
+html body main .st#why .pi[open]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}html body main .st#why .no.no{max-width:none!important}}
 @media(min-width:900px){.szt h3{font-size:var(--f3)!important;line-height:1.12}.szt p{font-size:var(--f2)!important}
 html #d p.lu,html .cx p.lu,.apr button,.tx,.no,.st li,.cb,.tt{font-size:var(--f1)!important}
 .cvs{max-width:1600px;margin-inline:auto}.cvs.gv{max-width:none}.ob{max-width:1600px;margin-inline:auto}.tq{max-width:1600px}#d .t.ig p,#d .t.ig li{font-size:var(--f1)!important}}
