@@ -199,3 +199,12 @@ html .as3-in.as3-in img,html .as3-in.as3-in .di,html .as3-in.as3-in .no{position
 
 /* le tre immagini di apertura (Disegno, Giorno, Notte) hanno sempre la stessa identica misura */
 html .as3-in.as3-in>img{max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important}
+
+/* Ricentra: un'icona come le altre, solo dopo che il modello e' stato spostato */
+html .as3.as3 .as3-az .as3-z button[data-vista=m]:not([hidden]),html .ar3.ar3 .ar3-rg .ar3-az button[data-vista=m]:not([hidden]){display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;padding:0;border:0;background:none;color:#000;order:0}
+html .as3.as3 .as3-az .as3-z button[data-vista=m]:hover,html .ar3.ar3 .ar3-rg .ar3-az button[data-vista=m]:hover{background:#fe0}
+@media(hover:none){html .as3.as3 .as3-az .as3-z button[data-vista=m]:hover,html .ar3.ar3 .ar3-rg .ar3-az button[data-vista=m]:hover{background:none}}
+
+/* i tasti grandi (+ e -, quattro frecce e OK) solo sul telefono, dritto o girato */
+html .as3.as3.as3 .as3-di.as3-di{display:none}
+@media(pointer:coarse) and (max-width:599px),(pointer:coarse) and (max-height:500px){html .as3.as3.as3[data-volante=schermate] .as3-di.as3-di{display:flex}}
