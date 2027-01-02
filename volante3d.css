@@ -207,4 +207,6 @@ html .as3.as3 .as3-az .as3-z button[data-vista=m]:hover,html .ar3.ar3 .ar3-rg .a
 
 /* i tasti grandi (+ e -, quattro frecce e OK) solo sul telefono, dritto o girato */
 html .as3.as3.as3 .as3-di.as3-di{display:none}
-@media(pointer:coarse) and (max-width:599px),(pointer:coarse) and (max-height:500px){html .as3.as3.as3[data-volante=schermate] .as3-di.as3-di{display:flex}}
+@media(pointer:coarse) and (max-width:599px),(pointer:coarse) and (max-height:500px){html .as3.as3.as3:is([data-volante=schermate],[data-volante=modello]) .as3-di.as3-di{display:flex}}
+/* telefono dritto: schermo, volante e tasti grandi si vedono insieme */
+@media(pointer:coarse) and (max-width:599px){html .as3.as3.as3[data-volante=modello]:not(.pieno) .as3-c{height:min(82vw,calc(100vh - 350px));min-height:270px}}
