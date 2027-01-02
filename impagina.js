@@ -3,8 +3,10 @@
 const largoPag=()=>innerWidth>=900;
 const tagli=p=>{const o=[];let c=0;[...p.childNodes].forEach(n=>{const s=n.textContent;if(n.nodeType===3){const r=/[.!?][”"»]?\s+(?=[A-ZÀ-Ý“"«])/g;let m;while(m=r.exec(s))o.push({n,i:m.index+m[0].length,c:c+m.index+m[0].length});if(/[.!?][”"»]?\s+$/.test(s)&&n.nextSibling)o.push({n,i:s.length,c:c+s.length})}c+=s.length});return o};
 // divide i paragrafi in k gruppi di peso simile; meglio la fine di un paragrafo, altrimenti la fine di una frase
-const spartisci=(ps,k)=>{const G=[];let R=ps.slice();for(let q=k;q>1;q--){const L_=R.map(p=>p.textContent.length+45),tot=L_.reduce((a,b)=>a+b,0),meta=tot/q;let ac=0,best=null;
-  R.forEach((p,j)=>{if(j){const e=Math.abs(ac-meta)*.62;if(!best||e<best.e)best={e,j,t:null}}if(p.tagName==='P')tagli(p).forEach(t=>{const l=p.textContent.length;if(t.c<70||l-t.c<70)return;const e=Math.abs(ac+t.c-meta);if(!best||e<best.e)best={e,j,t}});ac+=L_[j]});
+// nelle schede a capitoletti (volante, Sound Fidelity) un titoletto non resta mai da solo in fondo alla colonna
+const titoletto=p=>p&&p.tagName==='P'&&p.children.length===1&&p.firstElementChild.tagName==='STRONG'&&p.firstElementChild.textContent.trim()===p.textContent.trim();
+const spartisci=(ps,k)=>{const cap=/^#(volante|sound-fidelity)$/.test(location.hash);const G=[];let R=ps.slice();for(let q=k;q>1;q--){const L_=R.map(p=>p.textContent.length+45),tot=L_.reduce((a,b)=>a+b,0),meta=tot/q;let ac=0,best=null;
+  R.forEach((p,j)=>{const st=cap&&titoletto(R[j-1]);if(j&&!st){const e=Math.abs(ac-meta)*.62;if(!best||e<best.e)best={e,j,t:null}}if(p.tagName==='P')tagli(p).forEach(t=>{const l=p.textContent.length;if(t.c<70||l-t.c<70||st)return;const e=Math.abs(ac+t.c-meta);if(!best||e<best.e)best={e,j,t}});ac+=L_[j]});
   if(!best)break;if(best.t){const p=R[best.j],r=document.createRange(),b=p.cloneNode(false);r.setStart(best.t.n,best.t.i);r.setEndAfter(p.lastChild);b.append(r.extractContents());p.after(b);p.normalize();G.push(R.slice(0,best.j+1));R=[b,...R.slice(best.j+1)]}else{G.push(R.slice(0,best.j));R=R.slice(best.j)}}G.push(R);return G};
 const soloLink=p=>p&&p.tagName==='P'&&p.querySelector('a')&&![...p.childNodes].some(n=>n.nodeType===3&&n.data.trim());
 const impagina=(R,n)=>{if(!largoPag())return;R.querySelectorAll('.t:not(.pv):not(.ig)').forEach(T=>{const ps=[...T.children],lk=soloLink(ps[ps.length-1])?ps.pop():null;if(!ps.length)return;
