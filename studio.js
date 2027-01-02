@@ -17,7 +17,7 @@ it:{
  c2:'Non influenzato dalle logiche interne aziendali, AOH adotta un approccio “out of the box”, proponendo nuove chiavi di lettura e soluzioni innovative, con tecnologie e metodologie non convenzionali volte all’ottimizzazione del processo produttivo.',
  mt:'AOH può affiancare i Clienti attraverso',
  m:[['Consulenze occasionali','come ad esempio concorsi di idee'],['Consulenze periodiche “part time”','con incontri programmati'],['Consulenze a progetto “full time”','affiancando le aziende per il periodo concordato']],
- et:'Tra le ultime collaborazioni, due esempi significativi',
+ et:'Due esempi di collaborazione',
  e:[['Startup di citycar elettrica','AOH ha proposto soluzioni alternative per volante, strumentazione, comandi e plancia, con particolare attenzione a ergonomia e sicurezza. Per la movimentazione dei sedili, è stato ideato un modulo che all’occorrenza scompare, ottimizzando lo spazio e incrementando la versatilità del veicolo.'],['Allestimento di mezzi speciali (street food e simili)','AOH ha progettato per il mercato “after-market” un cassone in vetroresina da installare sul pianale dell’Ape Piaggio, trasformandola in un veicolo di lavoro versatile, durevole e intuitivo. Il progetto ha colmato un vuoto di mercato nell’ambito after-market, offrendo una soluzione pratica e modulare.']]},
 en:{
  w:'Interior, Product and Temporary Design projects.',
@@ -35,7 +35,7 @@ en:{
  c2:'Uninfluenced by internal corporate dynamics, AOH adopts an “out of the box” approach, offering fresh perspectives and innovative solutions through unconventional technologies and methodologies aimed at optimizing the production process.',
  mt:'AOH can support clients through',
  m:[['Occasional consultancy','such as idea competitions'],['Periodic “part-time” consultancy','with scheduled meetings'],['Project-based “full-time” consultancy','working alongside companies for the agreed period']],
- et:'Among the most recent collaborations, two notable examples',
+ et:'Two examples of collaboration',
  e:[['Electric citycar startup','AOH proposed alternative solutions for the steering system, instrumentation, controls, and dashboard, with particular attention to ergonomics and safety. For seat movement, a removable module was designed, optimizing space and increasing the vehicle’s versatility.'],['Special-purpose vehicles (street food and similar)','AOH designed an aftermarket fiberglass box to be installed on the Piaggio Ape chassis, transforming it into a versatile, durable, and intuitive working vehicle. The project addressed a gap in the aftermarket sector, providing a practical and modular solution.']]}
 };
 
