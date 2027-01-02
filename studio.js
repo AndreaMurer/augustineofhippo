@@ -1,5 +1,5 @@
 // ABOUT, CLIENTI, NOME, CONSULTING: i testi dello studio, in italiano e in inglese
-const KEYCLIENTS=['Agricooltur','AI Studio','Astor City Car','Aurora','Brionvega','Sumo Design','Chris Bangle Associates','Danisi Engineering','Design Gang','Domahidy Bikes','El Ultimo Grito','Nutella Ferrero','Fresco Cycles','GTT Torino','Hugh Dutton Associates','Hennessy','IED','Juan Navarro Baldeweg Asociados','Kiteloose','Kuroshiro Rims','Lavazza','Locomotive Cycles','Niner Bikes','Magneti Marelli','Pininfarina Extra','Reikon Stem','SBANG Watch','Soema','Sound Fidelity','Technogym','Tecno','TOOA','Studio Benedetto Camerana','Studio Fuksas','Studio Rosental','Viral Bikes'];
+const KEYCLIENTS=['Agricooltur','AI Studio','Aurora','Brionvega','Sumo Design','Chris Bangle Associates','Danisi Engineering','Design Gang','Domahidy Bikes','El Ultimo Grito','Nutella Ferrero','Fresco Cycles','GTT Torino','Hugh Dutton Associates','Hennessy','IED','Juan Navarro Baldeweg Asociados','Kiteloose','Kuroshiro Rims','Lavazza','Locomotive Cycles','Niner Bikes','Magneti Marelli','Pininfarina Extra','Reikon Stem','SBANG Watch','Soema','Sound Fidelity','Technogym','Tecno','TOOA','Studio Benedetto Camerana','Studio Fuksas','Studio Rosental','Viral Bikes'];
 const STUDIO={
 it:{
  w:'Progetti di Interior, Product e Temporary Design.',
